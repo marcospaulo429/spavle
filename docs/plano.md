@@ -4,7 +4,8 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 
 ## Estado atual
 
-- **Fase 1, passo 1:** não iniciado. Ainda não há código nem resultado.
+- **Fase 1, passo 1: aprovado (23/12).** Avaliador oficial do OpenVLA: 10 de 10 na alphabet soup (as outras 9 tasks não foram rodadas até o fim). Controlador: 36 de 36 pegas, erro de 1,2 mm. Análise recupera ângulos sintéticos.
+- **Fase 1, passos 2 a 4:** em execução.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
 - **Ordem (confirmada pelo Marcos):** Fase 1 enxuta (passos 1 a 4), depois Fase 2, seja qual for o sinal da Fase 1; a 1B fica para o fim, com o tempo que sobrar.
@@ -43,8 +44,11 @@ Alphabet soup. Cada condição tem 9 posições × 16 poses iniciais da mão = 1
 - **Grade:** 3 × 3 posições, a −5, 0 e +5 cm do centro do treino em cada eixo. Se a garra quase nunca fechar, reduzir para ±2,5 cm.
 - **Cena:** os outros objetos ficam no estado inicial 0 do LIBERO em todas as execuções; só mudam alvo, mão e câmera.
 - **Giro da câmera:** órbita rígida da câmera original em torno da vertical do centro do treino. Assim 0° é a própria câmera original, e o centro fica no mesmo ponto da imagem em todo ângulo. Troca a mira forçada no alvo do documento original, sem misturar giro com mudança de mira.
-- **Poses iniciais:** 16 por posição, em dois círculos de 2 e 4 cm no plano horizontal (8 cada, igualmente espaçadas), com altura e orientação padrão. A covariância das poses é redonda por construção.
+- **Poses iniciais:** 16 por posição, em dois círculos de 0,8 e 1,6 cm no plano horizontal (8 cada, igualmente espaçadas). Eram 2 e 4 cm; reduzidos em 23/12, antes do passo 2, porque nas demos a mão inicial varia só 0,8 a 1,1 cm (desvio-padrão) e 2 cm fora do padrão já levavam o OpenVLA a errar 8 cm, com altura e orientação padrão. A covariância das poses é redonda por construção.
 - **Erro:** mão no primeiro fechamento − centro do alvo no início do episódio, no plano da mesa. Análise de sensibilidade: usar o alvo no instante do fechamento.
+- **Primeiro fechamento (corrigido em 23/12, após 3 execuções de teste e antes do passo 2):** início do primeiro trecho com pelo menos 5 comandos seguidos de fechar. O OpenVLA dá "piscadas" de 1 ou 2 passos no comando, sem a garra fechar, e a definição original as contaria como pega. A definição original é reportada como sensibilidade.
+- **Referência das demonstrações:** nas demos da alphabet soup, a mancha já é comprida (alongamento 3,2, eixo em 9°, perto da câmera, em 13°). Um modelo que só imita herda isso. Direção no passo 2 não basta como sinal; só o giro separa as hipóteses.
+- **Fim da execução:** 40 passos depois do fechamento sustentado, ou 280 passos. O contexto passa a ser "pegou" (alvo subiu mais de 3 cm), não o sucesso da task inteira.
 - **Fechamento válido para a mancha:** a até 15 cm do alvo. Os mais distantes e os ausentes são contados à parte.
 - **Parte do erro que aponta para o treino:** ajusta-se `erro = −g·d`, com `d` = posição do alvo − centro do treino. A parte é a soma de quadrados explicada por esse termo dividida pela soma de quadrados total do erro (sem tirar a média).
 - **Efeito da pose inicial:** regressão linear do desvio na pose inicial; reportar R² e refazer o eixo com o resíduo.

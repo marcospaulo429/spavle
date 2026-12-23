@@ -3,6 +3,7 @@ import os, math
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 os.environ.setdefault("MUJOCO_GL", "egl"); os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+os.environ["HF_HOME"] = str(RAIZ / "envs/hf_cache")   # o cache da home nao tem permissao de escrita
 _cfg = RAIZ / "envs" / "libero_config"; os.environ["LIBERO_CONFIG_PATH"] = str(_cfg)
 _b = RAIZ / "third_party/LIBERO/libero/libero"
 if not (_cfg / "config.yaml").exists():
@@ -23,7 +24,7 @@ NADA = [0, 0, 0, 0, 0, 0, -1]
 def grade(passo=0.05):
     return [np.array([i, j]) * passo for i in (-1, 0, 1) for j in (-1, 0, 1)]
 
-def poses(raios=(0.02, 0.04), n=8):
+def poses(raios=(0.008, 0.016), n=8):
     return [r * np.array([math.cos(2*math.pi*(k + 0.5*q)/n), math.sin(2*math.pi*(k + 0.5*q)/n)])
             for q, r in enumerate(raios) for k in range(n)]
 

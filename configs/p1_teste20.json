@@ -1,0 +1,22 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "openvla",
+ "angulos": [
+  null
+ ],
+ "saida": "fase1/1_preparar/teste20",
+ "posicoes": [
+  0,
+  2,
+  4,
+  6,
+  8
+ ],
+ "poses": [
+  0,
+  4,
+  9,
+  13
+ ],
+ "video_todos": true
+}

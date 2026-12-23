@@ -15,6 +15,8 @@ class OpenVLA:
         set_seed_everywhere(7)
         self.cfg = SimpleNamespace(model_family="openvla", pretrained_checkpoint=str(RAIZ/self.ckpt), load_in_8bit=False,
                                    load_in_4bit=False, center_crop=True, unnorm_key="libero_object")
+        import experiments.robot.openvla_utils as U; orig = U.AutoModelForVision2Seq.from_pretrained   # flash-attn nao compila aqui
+        U.AutoModelForVision2Seq.from_pretrained = lambda *a, **k: orig(*a, **{**k, "attn_implementation": "sdpa"})
         self.m = get_model(self.cfg); self.p = get_processor(self.cfg)
         if self.cfg.unnorm_key not in self.m.norm_stats: self.cfg.unnorm_key += "_no_noops"
         self.img, self.ga, self.ng, self.ig = get_libero_image, get_action, normalize_gripper_action, invert_gripper_action
@@ -43,16 +45,17 @@ class Roteiro:
     """Controlador roteirizado: vai acima do centro do alvo, desce, fecha e levanta."""
     ckpt = "roteiro"
     def __init__(self): self.cena = None
-    def reset(self): self.fase = 0; self.t = 0
+    def reset(self): self.fase = 0; self.t = 0; self.soma = np.zeros(3)
     def agir(self, obs, instr):
         m, alvo = obs["robot0_eef_pos"], self.cena.alvo(); g = -1
         z = {0: 0.20, 1: self.z_pega, 2: self.z_pega, 3: 0.25}[self.fase]
         if self.fase < 2: self.xy = alvo[:2]
         d = np.array([*self.xy, z]) - m; self.t += 1
+        self.soma = np.clip(self.soma + d*0.15, -.02, .02) if np.linalg.norm(d) < .02 else np.zeros(3)   # tira o erro estatico do controle
         if self.fase == 0 and np.linalg.norm(d) < .004: self.fase = 1
-        elif self.fase == 1 and np.linalg.norm(d) < .004: self.fase, self.t = 2, 0
+        elif self.fase == 1 and np.linalg.norm(d) < .0015: self.fase, self.t = 2, 0
         elif self.fase == 2 and self.t > 15: self.fase = 3
-        return np.array([*np.clip(d/0.05*0.7, -1, 1), 0, 0, 0, 1 if self.fase >= 2 else -1])
+        return np.array([*np.clip((d+self.soma)/0.05*0.7, -1, 1), 0, 0, 0, 1 if self.fase >= 2 else -1])
     z_pega = 0.05
 
 POLITICAS = {"openvla": OpenVLA, "oft-plus": OFTPlus, "roteiro": Roteiro}

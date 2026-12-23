@@ -17,7 +17,7 @@ plano = [x for x in plano if f"{x[0]}_{x[1]}_{x[2]}" not in feitos][:lim]
 print("faltam", len(plano), flush=True)
 cena = Cena(cfg["objeto"]); pol = politicas.POLITICAS[cfg["modelo"]](); pol.cena = cena
 for n, (ang, p, q) in enumerate(plano):
-    t0 = time.time(); obs = cena.preparar(G[p], Q[q], ang); pol.reset(); L = []; quadros = []; fecho = None; suc = False; ant = -1
+    t0 = time.time(); obs = cena.preparar(G[p], Q[q], ang); pol.reset(); L = []; quadros = []; fecho = None; suc = False; ant = -1; seg = 0; fim = None
     c = cena.sim.model.camera_name2id("agentview")
     for t in range(cfg.get("max_passos", 280)):
         if t % 4 == 0: quadros.append(obs["agentview_image"][::-1, ::-1].copy())
@@ -26,13 +26,16 @@ for n, (ang, p, q) in enumerate(plano):
         if fecho is None and a[6] > 0 and ant <= 0: fecho = dict(t=t, mao=m.tolist(), alvo=o.tolist())
         ant = a[6]; obs, _, done, _ = cena.env.step(a.tolist())
         if done: suc = True; break
+        seg = seg+1 if a[6] > 0 else 0                       # fechamento sustentado: 5 comandos seguidos
+        if fim is None and seg == 5: fim = t + cfg.get("passos_apos_fechar", 40)
+        if fim is not None and t >= fim: break
     ident = f"{ang}_{p}_{q}"; np.save(sai/"passos"/f"{ident}.npy", np.array(L, np.float32))
     if q % 8 == 0 or cfg.get("video_todos"):
         import imageio; imageio.mimsave(sai/"passos"/f"{ident}.mp4", quadros, fps=10)
     r = dict(id=ident, modelo=cfg["modelo"], ckpt=pol.ckpt, commit=git, objeto=cfg["objeto"], angulo=ang, pos=p, pose=q, semente=7,
              desl=G[p].tolist(), desl_mao=Q[q].tolist(), mao_inicial=cena.mao_inicial.tolist(), alvo_inicial=cena.alvo_inicial.tolist(),
              cam_pos=cena.sim.model.cam_pos[c].tolist(), cam_quat=cena.sim.model.cam_quat[c].tolist(), base=[-.6, 0, 0],
-             sucesso=suc, fecho=fecho, dist_min=float(min(np.linalg.norm(x[:2]-x[7:9]) for x in L)), passos=len(L), seg=round(time.time()-t0, 1))
+             sucesso=suc, pegou=bool(max(x[9] for x in L)-L[0][9] > .03), fecho=fecho, dist_min=float(min(np.linalg.norm(x[:2]-x[7:9]) for x in L)), passos=len(L), seg=round(time.time()-t0, 1))
     with arq.open("a") as f: f.write(json.dumps(r)+"\n")
     e = None if not fecho else np.round((np.array(fecho["mao"])-cena.alvo_inicial)[:2]*100, 1).tolist()
-    print(n+1, ident, "sucesso" if suc else "falha", "erro_cm", e, r["seg"], "s", flush=True)
+    print(n+1, ident, "pegou" if r["pegou"] else "nao", "erro_cm", e, r["seg"], "s", flush=True)
