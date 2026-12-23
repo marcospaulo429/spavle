@@ -1,0 +1,14 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "roteiro",
+ "angulos": [
+  null
+ ],
+ "poses": [
+  0,
+  4,
+  8,
+  12
+ ],
+ "saida": "fase1/1_preparar/roteiro"
+}

@@ -1,0 +1,22 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "openvla",
+ "angulos": [
+  15,
+  30
+ ],
+ "poses": [
+  0,
+  4,
+  9,
+  13
+ ],
+ "posicoes": [
+  0,
+  2,
+  4,
+  6,
+  8
+ ],
+ "saida": "fase1/3_triagem"
+}

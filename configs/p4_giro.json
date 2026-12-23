@@ -1,0 +1,9 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "oft-plus",
+ "angulos": [
+  0,
+  30
+ ],
+ "saida": "fase1/4_giro"
+}

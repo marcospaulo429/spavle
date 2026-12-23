@@ -1,0 +1,8 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "openvla",
+ "angulos": [
+  null
+ ],
+ "saida": "fase1/2_direcao"
+}

@@ -7,6 +7,8 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Fase 1, passo 1:** não iniciado. Ainda não há código nem resultado.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
+- **Ordem (confirmada pelo Marcos):** Fase 1 enxuta (passos 1 a 4), depois Fase 2, seja qual for o sinal da Fase 1; a 1B fica para o fim, com o tempo que sobrar.
+
 ## Fase 1: teste rápido (até 29/12), sem treinar nada
 
 Alphabet soup. Cada condição tem 9 posições × 16 poses iniciais da mão = 144 execuções, com as mesmas posições e poses em todos os ângulos.
@@ -36,12 +38,19 @@ Alphabet soup. Cada condição tem 9 posições × 16 poses iniciais da mão = 1
 | Metade ou mais do erro aponta para o ponto do treino | Mudar o foco para a proporção entre treino e câmera |
 | Redonda nos dois modelos | Repetir com tomato sauce; se continuar redonda, parar ou rever a tese |
 
-### A definir antes do passo 2
+### Definições fixadas em 22/12, antes de qualquer dado
 
-- Espaçamento da grade 3 × 3 (o original ia até 5 cm do centro) e raio do círculo de poses.
-- Fórmula da "parte do erro que aponta para o treino"; o documento original não define.
-- O que fazer com um coeficiente que exclui 0 e 1 (giro parcial) ou inclui os dois (impreciso).
-- Bootstrap: com 9 posições, reamostrar só por posição é frágil. Validar nos dados sintéticos.
+- **Grade:** 3 × 3 posições, a −5, 0 e +5 cm do centro do treino em cada eixo. Se a garra quase nunca fechar, reduzir para ±2,5 cm.
+- **Cena:** os outros objetos ficam no estado inicial 0 do LIBERO em todas as execuções; só mudam alvo, mão e câmera.
+- **Giro da câmera:** órbita rígida da câmera original em torno da vertical do centro do treino. Assim 0° é a própria câmera original, e o centro fica no mesmo ponto da imagem em todo ângulo. Troca a mira forçada no alvo do documento original, sem misturar giro com mudança de mira.
+- **Poses iniciais:** 16 por posição, em dois círculos de 2 e 4 cm no plano horizontal (8 cada, igualmente espaçadas), com altura e orientação padrão. A covariância das poses é redonda por construção.
+- **Erro:** mão no primeiro fechamento − centro do alvo no início do episódio, no plano da mesa. Análise de sensibilidade: usar o alvo no instante do fechamento.
+- **Fechamento válido para a mancha:** a até 15 cm do alvo. Os mais distantes e os ausentes são contados à parte.
+- **Parte do erro que aponta para o treino:** ajusta-se `erro = −g·d`, com `d` = posição do alvo − centro do treino. A parte é a soma de quadrados explicada por esse termo dividida pela soma de quadrados total do erro (sem tirar a média).
+- **Efeito da pose inicial:** regressão linear do desvio na pose inicial; reportar R² e refazer o eixo com o resíduo.
+- **Giro parcial (intervalo exclui 0 e 1):** conta como sinal de câmera e segue para a Fase 2, descrito como parcial.
+- **Impreciso (intervalo inclui 0 e 1):** não decide nada; é preciso mais execuções.
+- **Bootstrap:** 10.000 reamostragens de posições e, dentro delas, de poses; as mesmas em todos os ângulos (pareado). A cobertura é conferida nos dados sintéticos.
 
 ## Fase 1B: confirmação sem treino
 

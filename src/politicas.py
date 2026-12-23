@@ -1,0 +1,58 @@
+"""Politicas com a mesma interface: agir(obs, instrucao) -> acao de 7 valores para o ambiente."""
+import sys
+from collections import deque
+from types import SimpleNamespace
+import numpy as np
+from cena import RAIZ
+
+class OpenVLA:
+    ckpt = "checkpoints/openvla-object"
+    def __init__(self):
+        sys.path.insert(0, str(RAIZ/"third_party/openvla"))
+        from experiments.robot.robot_utils import get_model, get_action, normalize_gripper_action, invert_gripper_action, set_seed_everywhere
+        from experiments.robot.openvla_utils import get_processor
+        from experiments.robot.libero.libero_utils import get_libero_image
+        set_seed_everywhere(7)
+        self.cfg = SimpleNamespace(model_family="openvla", pretrained_checkpoint=str(RAIZ/self.ckpt), load_in_8bit=False,
+                                   load_in_4bit=False, center_crop=True, unnorm_key="libero_object")
+        self.m = get_model(self.cfg); self.p = get_processor(self.cfg)
+        if self.cfg.unnorm_key not in self.m.norm_stats: self.cfg.unnorm_key += "_no_noops"
+        self.img, self.ga, self.ng, self.ig = get_libero_image, get_action, normalize_gripper_action, invert_gripper_action
+    def reset(self): pass
+    def agir(self, obs, instr):
+        a = self.ga(self.cfg, self.m, {"full_image": self.img(obs, 224)}, instr, processor=self.p)
+        return self.ig(self.ng(a, binarize=True))
+
+class OFTPlus:
+    ckpt = "checkpoints/oft-plus"
+    def __init__(self):
+        sys.path.insert(0, str(RAIZ/"third_party/openvla-oft")); sys.argv = sys.argv[:1] + ["libero"]
+        from experiments.robot.libero import run_libero_eval as E
+        self.E = E; E.set_seed_everywhere(7) if hasattr(E, "set_seed_everywhere") else None
+        self.cfg = E.GenerateConfig(pretrained_checkpoint=str(RAIZ/self.ckpt), task_suite_name="libero_object")
+        self.m, self.h, self.pp, self.n, self.p = E.initialize_model(self.cfg); self.q = deque()
+    def reset(self): self.q.clear()
+    def agir(self, obs, instr):
+        if not self.q:
+            o, _ = self.E.prepare_observation(obs, 224)
+            self.q.extend(self.E.get_action(self.cfg, self.m, o, instr, processor=self.p, action_head=self.h, proprio_projector=self.pp,
+                                            noisy_action_projector=self.n, use_film=False))
+        return self.E.process_action(self.q.popleft(), "openvla")
+
+class Roteiro:
+    """Controlador roteirizado: vai acima do centro do alvo, desce, fecha e levanta."""
+    ckpt = "roteiro"
+    def __init__(self): self.cena = None
+    def reset(self): self.fase = 0; self.t = 0
+    def agir(self, obs, instr):
+        m, alvo = obs["robot0_eef_pos"], self.cena.alvo(); g = -1
+        z = {0: 0.20, 1: self.z_pega, 2: self.z_pega, 3: 0.25}[self.fase]
+        if self.fase < 2: self.xy = alvo[:2]
+        d = np.array([*self.xy, z]) - m; self.t += 1
+        if self.fase == 0 and np.linalg.norm(d) < .004: self.fase = 1
+        elif self.fase == 1 and np.linalg.norm(d) < .004: self.fase, self.t = 2, 0
+        elif self.fase == 2 and self.t > 15: self.fase = 3
+        return np.array([*np.clip(d/0.05*0.7, -1, 1), 0, 0, 0, 1 if self.fase >= 2 else -1])
+    z_pega = 0.05
+
+POLITICAS = {"openvla": OpenVLA, "oft-plus": OFTPlus, "roteiro": Roteiro}
