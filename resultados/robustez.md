@@ -26,7 +26,7 @@ Eixo da mancha (alongamento) em cada ângulo da câmera:
 
 **Exploratório:** os dois objetos que giram ficam no mesmo ponto da mesa, e os dois que não mostram giro ficam no outro. Mas a grade também difere (±5 contra ±2,5 cm), assim como o objeto, então não dá para saber se a causa é o lugar, a grade ou o objeto.
 
-**Controlador:** 28 de 36 no tomato sauce e 0 de 36 em butter e cream cheese. A altura dele foi ajustada para a lata de sopa; o π0.5 pega esses dois objetos em 68% e 83% das vezes em 0°, então a grade é viável.
+**Controlador:** 28 de 36 no tomato sauce (as 8 falhas são todas nas posições 6 e 7, onde o π0.5 pega cerca de 60%) e 0 de 36 em butter e cream cheese. A altura dele foi ajustada para a lata de sopa; o π0.5 pega esses dois objetos em 68% e 83% das vezes em 0°, então a grade é viável.
 
 ## 2. Outro ponto de partida da mão (alphabet soup, câmera em 0°)
 
@@ -44,4 +44,4 @@ Eixo da mancha (alongamento) em cada ângulo da câmera:
 
 ## 3. Segundo treino (semente 43)
 
-Em execução.
+Adiado para depois do experimento dos 10 objetos. A primeira tentativa foi interrompida por volta do passo 1.000, sem checkpoint.
