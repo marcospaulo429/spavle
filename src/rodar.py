@@ -17,7 +17,7 @@ plano = [x for x in plano if f"{x[0]}_{x[1]}_{x[2]}" not in feitos][:lim]
 print("faltam", len(plano), flush=True)
 cena = Cena(cfg["objeto"]); pol = politicas.POLITICAS[cfg["modelo"]](); pol.cena = cena
 for n, (ang, p, q) in enumerate(plano):
-    t0 = time.time(); obs = cena.preparar(G[p], Q[q], ang); pol.reset(); L = []; quadros = []; fecho = None; suc = False; ant = -1; seg = 0; fim = None
+    t0 = time.time(); obs = cena.preparar(G[p], Q[q], ang); pol.semente = p*16+q; pol.reset(); L = []; quadros = []; fecho = None; suc = False; ant = -1; seg = 0; fim = None
     c = cena.sim.model.camera_name2id("agentview")
     for t in range(cfg.get("max_passos", 280)):
         if t % 4 == 0: quadros.append(obs["agentview_image"][::-1, ::-1].copy())
@@ -32,7 +32,7 @@ for n, (ang, p, q) in enumerate(plano):
     ident = f"{ang}_{p}_{q}"; np.save(sai/"passos"/f"{ident}.npy", np.array(L, np.float32))
     if q % 8 == 0 or cfg.get("video_todos"):
         import imageio; imageio.mimsave(sai/"passos"/f"{ident}.mp4", quadros, fps=10)
-    r = dict(id=ident, modelo=cfg["modelo"], ckpt=pol.ckpt, commit=git, objeto=cfg["objeto"], angulo=ang, pos=p, pose=q, semente=7,
+    r = dict(id=ident, modelo=cfg["modelo"], ckpt=cfg.get("ckpt", pol.ckpt), commit=git, objeto=cfg["objeto"], angulo=ang, pos=p, pose=q, semente=7,
              desl=G[p].tolist(), desl_mao=Q[q].tolist(), mao_inicial=cena.mao_inicial.tolist(), alvo_inicial=cena.alvo_inicial.tolist(),
              cam_pos=cena.sim.model.cam_pos[c].tolist(), cam_quat=cena.sim.model.cam_quat[c].tolist(), base=[-.6, 0, 0],
              sucesso=suc, pegou=bool(max(x[9] for x in L)-L[0][9] > .03), fecho=fecho, dist_min=float(min(np.linalg.norm(x[:2]-x[7:9]) for x in L)), passos=len(L), seg=round(time.time()-t0, 1))

@@ -5,7 +5,8 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 ## Estado atual
 
 - **Fase 1, passo 1: aprovado (23/12).** Avaliador oficial do OpenVLA: 10 de 10 na alphabet soup (as outras 9 tasks não foram rodadas até o fim). Controlador: 36 de 36 pegas, erro de 1,2 mm. Análise recupera ângulos sintéticos.
-- **Fase 1, passos 2 a 4:** em execução.
+- **Fase 1 enxuta: concluída (23/12).** Números em `resultados/fase1.md`. OpenVLA: mancha alongada (2,1), parte do treino 0,49, no limite do critério de 0,50. Com câmera girada ele quase não pega, então não serve para o giro. OFT-Plus: alongada, mas não gira (coeficiente −0,08 [−0,39; 0,35]); inconclusivo por causa do punho.
+- **Fase 2:** em execução.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
 - **Ordem (confirmada pelo Marcos):** Fase 1 enxuta (passos 1 a 4), depois Fase 2, seja qual for o sinal da Fase 1; a 1B fica para o fim, com o tempo que sobrar.
@@ -68,6 +69,17 @@ Alphabet soup. Cada condição tem 9 posições × 16 poses iniciais da mão = 1
 - Treinar o π0.5 sem punho, com várias câmeras e com uma só.
 - Giro completo (E2): 0°, ±15° e ±30°. Referencial após o treino (E4): 0°, ±5° e ±15°.
 - **Pendência:** a máquina tem uma RTX 4090 de 24 GB. O treino de referência usa lotes de 192 pares e dificilmente cabe nela. Decisão do Marcos: treinar aqui, com a versão reduzida que couber (LoRA, lotes menores, acúmulo de gradiente). Registrar toda diferença em relação ao treino de referência.
+
+### Definições da Fase 2, fixadas em 23/12 antes de qualquer dado dela
+
+- **Treino:** π0.5 base com LoRA (gemma_2b e gemma_300m), codificador de imagem treinável, só a câmera de cena, sem estado do robô, 10 ações por consulta. Lote 32, 15.000 passos, taxa 5e-5 com cosseno, semente 42. Os dois modelos têm a mesma receita e os mesmos passos; só mudam as vistas.
+- **Vistas:** `varias` usa a vista original em 20% das amostras e 4 vistas orbitadas (até ±45°, com pequena variação de eixo, distância e altura) em 80%. `uma` usa só a original.
+- **Diferenças em relação ao treino de referência:** LoRA em vez de treino completo, lote 32 em vez de 192 pares, sem termo de consistência entre vistas, só as 10 tasks do LIBERO-Object, sem câmera de punho. O openpi aplica corte de 95%, rotação de até ±5° e variação de cor na imagem, nos dois modelos.
+- **Avaliação:** checkpoint final (15.000), nunca o melhor deles; alphabet soup, 144 execuções por ângulo. Executa 5 das 10 ações. A semente do ruído depende da posição e da pose e é igual em todos os ângulos.
+- **Ângulo válido:** pelo menos 100 dos 144 fechamentos a até 15 cm do alvo. Ângulo inválido é reportado, mas não entra na inclinação.
+- **Medida principal:** inclinação do eixo da mancha em função do ângulo da câmera (mínimos quadrados sobre os ângulos válidos, eixos medidos em relação a 0°), com o mesmo bootstrap pareado. Também reportar o coeficiente de cada ângulo.
+- **Critério:** os mesmos da Fase 1 (alongada em 0°; inclinação exclui 0 e inclui 1 = gira; exclui 0 e 1 = parcial; inclui 0 e exclui 1 = não gira; inclui os dois = impreciso). A regra da parte do treino (0,50 ou mais) também vale.
+- **`uma`:** mesmas medidas em 0°, ±5° e ±15°; a comparação com `varias` usa 0° e ±15°, comuns aos dois.
 
 ## Fase 3: reforço (se der tempo)
 

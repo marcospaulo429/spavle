@@ -15,7 +15,7 @@ def lotes(seed):
     r = np.random.default_rng(seed)
     while True:
         for b in np.array_split(p := r.permutation(len(IDX)), len(IDX)//lote):
-            b = b[:lote]; im = np.empty((lote, 224, 224, 3), np.uint8); ac = np.zeros((lote, H, 32), np.float32); tk = np.empty((lote, 200), np.int32); mk = np.empty((lote, 200), bool)
+            b = b[:lote]; im = np.empty((lote, 224, 224, 3), np.uint8); ac = np.zeros((lote, H, 32), np.float32); tk = np.empty((lote, NTOK), np.int32); mk = np.empty((lote, NTOK), bool)
             for n, (t, k) in enumerate(IDX[b]):
                 # 'varias': vista original em 20% das vezes, orbitada em 80%. 'uma': sempre a original.
                 im[n] = I[t][k, r.integers(5) if modo == "varias" else 0]; fim = np.searchsorted(DEMO[t][k:k+H] != DEMO[t][k], True) if (DEMO[t][k:k+H] != DEMO[t][k]).any() else len(DEMO[t][k:k+H])
@@ -29,7 +29,7 @@ def fila(g, n=8):
 cfg = config(modo, passos, lote); mesh = sh.make_mesh(1); rng = jax.random.key(42); r1, r2 = jax.random.split(rng)
 estado, _ = T.init_train_state(cfg, r2, mesh, resume=False)
 passo = jax.jit(functools.partial(T.train_step, cfg), donate_argnums=(1,))
-sai = RAIZ/"runs/fase2"/f"1_treino_{modo}"; sai.mkdir(parents=True, exist_ok=True); g = fila(lotes(42)); L = []; t0 = time.time()
+sai = RAIZ/"runs/fase2"/("0_teste" if teste else f"1_treino_{modo}"); sai.mkdir(parents=True, exist_ok=True); g = fila(lotes(42)); L = []; t0 = time.time()
 for s in range(passos):
     im, ac, tk, mk = next(g)
     obs = M.Observation(images={CAM: jnp.asarray(im, jnp.float32)/127.5-1}, image_masks={CAM: jnp.ones(lote, bool)}, state=jnp.zeros((lote, 32)), tokenized_prompt=jnp.asarray(tk), tokenized_prompt_mask=jnp.asarray(mk))
@@ -38,6 +38,6 @@ for s in range(passos):
     if (s+1) % (5 if teste else 100) == 0:
         l = float(np.mean(jax.device_get(L))); L = []; m = jax.local_devices()[0].memory_stats()
         print(json.dumps(dict(passo=s+1, loss=round(l, 4), s_por_passo=round((time.time()-t0)/max(s-2, 1), 3), pico_gb=round(m["peak_bytes_in_use"]/1e9, 1))), flush=True)
-    if not teste and ((s+1) % 5000 == 0 or s+1 == passos):
+    if s+1 == passos or (not teste and (s+1) % 5000 == 0):
         ocp.PyTreeCheckpointer().save((sai/f"params_{s+1}").resolve(), {"params": estado.params.to_pure_dict()}, force=True)
 print("TREINO_OK")

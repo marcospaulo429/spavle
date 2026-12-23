@@ -59,3 +59,18 @@ class Roteiro:
     z_pega = 0.05
 
 POLITICAS = {"openvla": OpenVLA, "oft-plus": OFTPlus, "roteiro": Roteiro}
+
+class Pi05:
+    """Cliente do fase2_servidor.py. So a camera de cena; executa 5 de 10 acoes por consulta."""
+    porta = 6011; ckpt = "servidor"
+    def __init__(self):
+        from multiprocessing.connection import Client
+        import cv2; self.cv2 = cv2; self.con = Client(("127.0.0.1", self.porta), authkey=b"spavle"); self.q = deque(); self.n = 0
+    def reset(self): self.q.clear(); self.n = 1000*getattr(self, "semente", 0)     # semente por posicao e pose, igual em todos os angulos: ruido pareado
+    def agir(self, obs, instr):
+        if not self.q:
+            im = self.cv2.resize(obs["agentview_image"][::-1, ::-1], (224, 224), interpolation=self.cv2.INTER_AREA)
+            self.con.send((im, instr, self.n)); self.n += 1; self.q.extend(self.con.recv()[:5])
+        a = np.array(self.q.popleft(), float); a[6] = 1. if a[6] > 0 else -1.
+        return np.clip(a, -1, 1)
+POLITICAS["pi05"] = Pi05
