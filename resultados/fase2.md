@@ -33,3 +33,31 @@ p95 do alongamento para erro redondo: 1,24 a 1,25. Os cinco ângulos são válid
 - Vale para um objeto, um modelo e uma semente de treino.
 
 Reproduzir: `python src/resumir.py runs/fase2/2_giro_varias [--comando|--atual]` e `python src/explorar_f2.py runs/fase2/2_giro_varias`.
+
+## Modelo `uma` (treinado só com a câmera original), 144 execuções por ângulo
+
+| Câmera | Pegou | Sem fechar / longe | Erro médio (x, y) cm | Alongamento [IC 95%] | Eixo da mancha [IC 95%] | Eixo da câmera | Parte do treino |
+|---|---|---|---|---|---|---|---|
+| −15° | 15% | 5 / 1 | 2,83; −3,62 | 2,70 [2,16; 4,00] | 21,3° [6,6; 31,0] | 178,3° | 0,24 |
+| −5° | 17% | 11 / 3 | 4,03; −1,71 | 2,71 [2,10; 3,95] | 27,7° [13,8; 39,0] | 8,3° | 0,39 |
+| 0° | 17% | 12 / 0 | 2,28; −0,70 | 2,18 [1,43; 3,73] | 9,6° [−7,2; 18,2] | 13,3° | **0,59** |
+| +5° | 20% | 2 / 0 | 1,42; 0,10 | 2,15 [1,62; 2,87] | 14,6° [5,1; 28,3] | 18,3° | **0,55** |
+| +15° | 8% | 7 / 0 | −0,38; 1,91 | 3,76 [2,62; 5,31] | 22,6° [17,3; 28,3] | 28,3° | 0,42 |
+
+**Medida principal: inclinação 0,17 [−0,26; 0,73]** (113 pares). Inclui 0 e exclui 1: pelo critério, **não gira**. Sensibilidades: primeiro comando 0,41 [0,01; 0,90] (parcial, no limite); posição atual do alvo 0,21 [−0,22; 0,63] (não gira).
+
+**A regra da parte do treino (0,50 ou mais) dispara** em 0° e +5°: com uma câmera só, mais da metade do erro aponta para o ponto do treino. No `varias`, em 0°, são 0,33.
+
+### Comparação prevista entre os dois modelos (só 0° e ±15°)
+| Análise | `varias` | `uma` | Diferença [IC 95%] |
+|---|---|---|---|
+| Principal | 0,63 [−0,50; 1,46] | 0,28 [−0,17; 0,80] | 0,35 [−0,95; 1,32] |
+| Primeiro comando | 0,56 [0,09; 1,14] | 0,44 [0,04; 0,93] | 0,11 [−0,54; 0,82] |
+| Alvo atual | 0,45 [−0,10; 0,77] | 0,26 [−0,16; 0,64] | 0,19 [−0,43; 0,70] |
+
+**Não há diferença demonstrada entre os modelos.** Um passa no critério e o outro não, mas isso não prova que sejam diferentes. O resultado do `varias` depende dos ângulos de ±30°; só com ±15° ele é impreciso.
+
+### Exploratório
+O erro médio do `uma` anda bastante com a câmera: de (2,8; −3,6) cm em −15° para (−0,4; 1,9) cm em +15°. No `varias`, nos mesmos ângulos, vai de (0,6; −0,5) para (0,8; −0,1). É um desvio do centro da mancha, não um giro dela.
+
+Reproduzir a comparação: `python src/comparar.py runs/fase2/2_giro_varias runs/fase2/2_giro_uma 0,-15,15`.

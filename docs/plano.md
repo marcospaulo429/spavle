@@ -7,7 +7,8 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Fase 1, passo 1: aprovado (23/12).** Avaliador oficial do OpenVLA: 10 de 10 na alphabet soup (as outras 9 tasks não foram rodadas até o fim). Controlador: 36 de 36 pegas, erro de 1,2 mm. Análise recupera ângulos sintéticos.
 - **Fase 1 enxuta: concluída (23/12).** Números em `resultados/fase1.md`. OpenVLA: mancha alongada (2,1), parte do treino 0,49, no limite do critério de 0,50. Com câmera girada ele quase não pega, então não serve para o giro. OFT-Plus: alongada, mas não gira (coeficiente −0,08 [−0,39; 0,35]); inconclusivo por causa do punho.
 - **Fase 2, modelo `varias`: concluído (23/12).** Inclinação 0,98 [0,35; 1,64]: gira com a câmera. Com a posição atual do alvo, 0,61 [0,40; 0,84]: parcial. Ver `resultados/fase2.md`.
-- **Fase 2, modelo `uma`:** treinando.
+- **Fase 2, modelo `uma`: concluído (23/12).** Inclinação 0,17 [−0,26; 0,73]: não gira. Parte do treino 0,59 em 0°. A diferença para o `varias` nos ângulos comuns não é significativa. **Fase 2 completa.**
+- **Robustez:** em execução (`runs/robustez/cadeia.log`).
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
 - **Ordem (confirmada pelo Marcos):** Fase 1 enxuta (passos 1 a 4), depois Fase 2, seja qual for o sinal da Fase 1; a 1B fica para o fim, com o tempo que sobrar.
