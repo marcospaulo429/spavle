@@ -1,0 +1,65 @@
+# Plano dos experimentos
+
+Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/01_tese_e_proximos_passos.md`; geometria, métricas e cuidados de lá continuam valendo.
+
+## Estado atual
+
+- **Fase 1, passo 1:** não iniciado. Ainda não há código nem resultado.
+- **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
+
+## Fase 1: teste rápido (até 29/12), sem treinar nada
+
+Alphabet soup. Cada condição tem 9 posições × 16 poses iniciais da mão = 144 execuções, com as mesmas posições e poses em todos os ângulos.
+
+| Passo | O que roda | Execuções | Pergunta |
+|---|---|---|---|
+| 1. Preparar | Avaliador oficial, controlador roteirizado, análise com dados sintéticos | 20 de teste do OpenVLA, fora o avaliador e o controlador | A medição é confiável? Quanto tempo leva cada execução? |
+| 2. Direção | OpenVLA, câmera original | 144 | O erro tem direção? |
+| 3. Triagem | OpenVLA em +15° e +30° | 40 (20 por ângulo) | Ele ainda fecha a garra perto do alvo? |
+| 4. Giro | OpenVLA-OFT-Plus em 0° e +30° | 288 | A mancha gira com a câmera? |
+
+**Por que as poses ficam em círculo:** o OpenVLA é determinístico, então a variação dentro de cada posição vem da pose inicial. Metade à esquerda e metade à direita poderia alongar a mancha sozinha. A análise também mede quanto do erro a pose inicial explica.
+
+**O passo 2 só começa se** o sucesso ficar perto da referência, o erro do controlador for bem menor que o do VLA e a análise recuperar o ângulo sintético.
+
+**Se a triagem do passo 3 funcionar,** propor ao Marcos o giro completo com o OpenVLA, que não usa câmera de punho.
+
+### Critérios de decisão
+
+- **Alongada:** alongamento acima de 1,5 e intervalo de 95% acima do esperado para um erro redondo com o mesmo n.
+- **Coeficiente de giro:** mudança do ângulo da mancha dividida pela mudança do ângulo da câmera.
+
+| Resultado | Decisão |
+|---|---|
+| Alongada e gira: o intervalo do coeficiente exclui 0 e inclui 1 | Tem potencial: ir para a Fase 2 |
+| Alongada, mas não gira | Inconclusivo: a câmera de punho pode esconder o efeito. Marcos decide se treina o π0.5 sem punho |
+| Metade ou mais do erro aponta para o ponto do treino | Mudar o foco para a proporção entre treino e câmera |
+| Redonda nos dois modelos | Repetir com tomato sauce; se continuar redonda, parar ou rever a tese |
+
+### A definir antes do passo 2
+
+- Espaçamento da grade 3 × 3 (o original ia até 5 cm do centro) e raio do círculo de poses.
+- Fórmula da "parte do erro que aponta para o treino"; o documento original não define.
+- O que fazer com um coeficiente que exclui 0 e 1 (giro parcial) ou inclui os dois (impreciso).
+- Bootstrap: com 9 posições, reamostrar só por posição é frágil. Validar nos dados sintéticos.
+
+## Fase 1B: confirmação sem treino
+
+- Mais ângulos: -30° e ±15°.
+- Mais um objeto: tomato sauce, evitando concluir a partir dos ângulos em que os eixos coincidem (-15° e -30°).
+- Outro ponto de partida da mão, com a câmera parada, para testar a linha mão-objeto.
+- Segundo modelo, de preferência sem punho, se a triagem do passo 3 mostrar que ele funciona com a câmera girada.
+
+## Fase 2: a prova do paper (autorizada; o resultado da Fase 1 define a interpretação)
+
+- Treinar o π0.5 sem punho, com várias câmeras e com uma só.
+- Giro completo (E2): 0°, ±15° e ±30°. Referencial após o treino (E4): 0°, ±5° e ±15°.
+- **Pendência:** a máquina tem uma RTX 4090 de 24 GB. O treino de referência usa lotes de 192 pares e dificilmente cabe nela. Decisão do Marcos: treinar aqui, com a versão reduzida que couber (LoRA, lotes menores, acúmulo de gradiente). Registrar toda diferença em relação ao treino de referência.
+
+## Fase 3: reforço (se der tempo)
+
+- E3 (tamanho do objeto), depois E5 (outros objetos, alturas e sementes). O E5 é o primeiro corte.
+
+## Calendário fixo
+
+Nova busca na literatura em 20/01, envio em 23/01, prazo final em 25/01/2027.
