@@ -1,6 +1,6 @@
 # SpaVLE: direção do erro em VLAs
 
-Pesquisa para o SpaVLE @ ICLR 2027 (prazo 25/01/2027). Pergunta central: ao girar só a câmera, a mancha de erros de alcance do VLA gira junto?
+Pesquisa para o SpaVLE @ ICLR 2027 (prazo 25/01/2027). Pergunta central (desde 23/12/2026): de onde vem a direção do erro em VLAs? Muda-se uma coisa por vez, principalmente a câmera, e vê-se se a mancha de erros acompanha.
 
 ## O que ler
 - Sempre: `docs/plano.md` (plano em vigor, critérios de decisão e estado atual).

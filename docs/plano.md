@@ -2,6 +2,10 @@
 
 Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/01_tese_e_proximos_passos.md`; geometria, métricas e cuidados de lá continuam valendo.
 
+## Tese em vigor (mudada em 23/12, a pedido do Marcos)
+
+**De onde vem a direção do erro em VLAs?** Muda-se uma coisa por vez (câmera, início da mão, vistas do treino) e vê-se se a mancha acompanha. A tese anterior, "o erro gira com a câmera", não se sustentou como regra: com o π0.5 `varias`, 2 de 4 objetos giraram, 1 ficou impreciso e 1 não girou.
+
 ## Estado atual
 
 - **Fase 1, passo 1: aprovado (23/12).** Avaliador oficial do OpenVLA: 10 de 10 na alphabet soup (as outras 9 tasks não foram rodadas até o fim). Controlador: 36 de 36 pegas, erro de 1,2 mm. Análise recupera ângulos sintéticos.
@@ -98,6 +102,18 @@ O Marcos autorizou seguir até a ideia ficar robusta, incluindo repetir o treino
 - **Viabilidade:** antes, o controlador roteirizado faz 36 pegas por objeto, para saber se a grade é fisicamente possível. A altura dele foi ajustada para a alphabet soup, então falha em objeto baixo não invalida o objeto.
 - **Mão:** x = inclinação do eixo contra o ângulo real da linha mão-objeto. Linha: inclui 1 e exclui 0. Câmera: inclui 0 e exclui 1. Se um ponto de ±10 cm tiver menos de 100 fechamentos válidos, usam-se os de ±5 cm, que rodam de qualquer forma e são reportados.
 - **Confirmação forte:** a inclinação exclui 0 no tomato sauce (previsto desde o plano original) e na alphabet soup com a semente 43. Butter e cream cheese são reportados do mesmo jeito, qualquer que seja o resultado; objeto com mancha redonda ou menos de 3 ângulos válidos conta como "não testável", não como apoio.
+
+## Experimento de origem: por que alguns objetos giram? (definido em 23/12, antes de rodar)
+
+Já conhecidos ao definir: lata e butter giram (grade ±5 cm, lugar A); tomato sauce impreciso e cream cheese não gira (±2,5 cm, lugar B). Lugar, grade e objeto estavam misturados.
+
+- **O que roda:** os 10 objetos do LIBERO-Object com a mesma grade de ±2,5 cm, em 0°, ±15° e ±30°, 144 por ângulo, com o π0.5 `varias` (semente 42). São 8 condições novas; tomato sauce e cream cheese já existem nessa grade. Conferido na CPU: nenhum contato com vizinhos.
+- **Lugar A** (−0,12; −0,24): alphabet soup, butter, ketchup, milk, chocolate pudding. **Lugar B** (0,05; −0,10): tomato sauce, cream cheese, salad dressing, bbq sauce, orange juice.
+- **Pergunta 1, lugar:** diferença entre as médias das inclinações em A e B, com permutação exata (252 divisões, bilateral). Há efeito de lugar se p < 0,05.
+- **Pergunta 2, grade:** lata e butter giram a ±2,5 cm, pelo critério de sempre? Se os dois giram, a grade não explica o padrão. Se nenhum gira, a grade é suspeita.
+- **Pergunta 3, geral:** quantos dos 10 giram, não giram, são parciais ou imprecisos, e a média com intervalo.
+- **Medida secundária, criada agora:** um giro comum por grupo, ajustado sobre a covariância com ângulo dobrado, em que mancha redonda pesa pouco. Serve porque o eixo de mancha redonda é mal definido. Não substitui a principal.
+- **Limites conhecidos:** lugar vem junto com o conjunto de objetos e com os vizinhos da cena. Efeito de lugar aqui não prova que a causa é a posição em si. Como 4 dos 10 objetos motivaram a hipótese, também se reporta a pergunta 1 só com os 6 inéditos (descritivo: o menor p possível é 0,10).
 
 ## Fase 3: reforço (se der tempo)
 
