@@ -1,0 +1,15 @@
+{
+ "objeto": "cream_cheese",
+ "modelo": "roteiro",
+ "angulos": [
+  0
+ ],
+ "poses": [
+  0,
+  4,
+  8,
+  12
+ ],
+ "passo_grade": 0.025,
+ "saida": "robustez/0_roteiro_cream_cheese"
+}

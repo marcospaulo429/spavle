@@ -82,6 +82,22 @@ Alphabet soup. Cada condição tem 9 posições × 16 poses iniciais da mão = 1
 - **Critério:** os mesmos da Fase 1 (alongada em 0°; inclinação exclui 0 e inclui 1 = gira; exclui 0 e 1 = parcial; inclui 0 e exclui 1 = não gira; inclui os dois = impreciso). A regra da parte do treino (0,50 ou mais) também vale.
 - **`uma`:** mesmas medidas em 0°, ±5° e ±15°; a comparação com `varias` usa 0° e ±15°, comuns aos dois.
 
+## Robustez (1B com o π0.5 `varias`), definida em 23/12 antes de qualquer dado dela
+
+O Marcos autorizou seguir até a ideia ficar robusta, incluindo repetir o treino com outra semente. O resultado da alphabet soup já era conhecido; tudo abaixo é confirmação.
+
+| Parte | O que roda | Pergunta |
+|---|---|---|
+| 1. Objetos | tomato sauce, butter e cream cheese; 0°, ±15° e ±30°; 144 por ângulo | O giro se repete? |
+| 2. Mão | alphabet soup em 0°, mão inicial a ±10 cm em x; 144 por ponto | A mancha segue a linha mão-objeto? |
+| 3. Semente | novo treino `varias` com semente 43; alphabet soup e tomato sauce, 5 ângulos | Depende do treino específico? |
+
+- **Medida e critérios:** os da Fase 2, sem mudança. Erro contra a posição inicial do alvo como principal; contra a posição atual como sensibilidade, sempre reportada ao lado.
+- **Grade:** ±5 cm para butter. ±2,5 cm para tomato sauce e cream cheese, porque a ±5 cm o tomato sauce encosta na caixa de suco e o cream cheese fica a 5 cm de um vizinho. A parte do treino não é comparável entre grades diferentes.
+- **Viabilidade:** antes, o controlador roteirizado faz 36 pegas por objeto, para saber se a grade é fisicamente possível. A altura dele foi ajustada para a alphabet soup, então falha em objeto baixo não invalida o objeto.
+- **Mão:** x = inclinação do eixo contra o ângulo real da linha mão-objeto. Linha: inclui 1 e exclui 0. Câmera: inclui 0 e exclui 1. Se um ponto de ±10 cm tiver menos de 100 fechamentos válidos, usam-se os de ±5 cm, que rodam de qualquer forma e são reportados.
+- **Confirmação forte:** a inclinação exclui 0 no tomato sauce (previsto desde o plano original) e na alphabet soup com a semente 43. Butter e cream cheese são reportados do mesmo jeito, qualquer que seja o resultado; objeto com mancha redonda ou menos de 3 ângulos válidos conta como "não testável", não como apoio.
+
 ## Fase 3: reforço (se der tempo)
 
 - E3 (tamanho do objeto), depois E5 (outros objetos, alturas e sementes). O E5 é o primeiro corte.

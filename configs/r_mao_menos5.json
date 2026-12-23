@@ -1,0 +1,13 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "pi05",
+ "ckpt": "runs/fase2/1_treino_varias/params_15000",
+ "angulos": [
+  0
+ ],
+ "desl_mao": [
+  -0.05,
+  0
+ ],
+ "saida": "robustez/2_mao_menos5"
+}

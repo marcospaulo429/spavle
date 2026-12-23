@@ -1,10 +1,10 @@
-"""uso: python src/fase2_treinar.py <uma|varias> <passos> <lote> [--teste]"""
+"""uso: python src/fase2_treinar.py <uma|varias> <passos> <lote> [--teste] [--semente N]"""
 import os, sys, time, json
 os.environ.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.95"); sys.path.insert(0, "third_party/openpi/scripts")
 import numpy as np, jax, jax.numpy as jnp, functools, threading, queue
 from fase2_modelo import *
 import train as T, openpi.training.sharding as sh, orbax.checkpoint as ocp, flax.nnx as nnx
-modo, passos, lote = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); teste = "--teste" in sys.argv
+modo, passos, lote = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); teste = "--teste" in sys.argv; SEM = int(sys.argv[sys.argv.index("--semente")+1]) if "--semente" in sys.argv else 42
 D = RAIZ/"dados/fase2"; Z = [np.load(D/f"{i}.npz") for i in range(10)]; I = [np.load(D/f"{i}_img.npy", mmap_mode="r") for i in range(10)]
 J = [json.loads((D/f"{i}.json").read_text()) for i in range(10)]
 if not (D/"norma.json").exists():
@@ -26,10 +26,10 @@ def lotes(seed):
 def fila(g, n=8):
     q = queue.Queue(n); threading.Thread(target=lambda: [q.put(x) for x in g], daemon=True).start()
     while True: yield q.get()
-cfg = config(modo, passos, lote); mesh = sh.make_mesh(1); rng = jax.random.key(42); r1, r2 = jax.random.split(rng)
+cfg = config(modo, passos, lote); mesh = sh.make_mesh(1); rng = jax.random.key(SEM); r1, r2 = jax.random.split(rng)
 estado, _ = T.init_train_state(cfg, r2, mesh, resume=False)
 passo = jax.jit(functools.partial(T.train_step, cfg), donate_argnums=(1,))
-sai = RAIZ/"runs/fase2"/("0_teste" if teste else f"1_treino_{modo}"); sai.mkdir(parents=True, exist_ok=True); g = fila(lotes(42)); L = []; t0 = time.time()
+sai = RAIZ/"runs/fase2"/("0_teste" if teste else f"1_treino_{modo}{'' if SEM == 42 else f'_s{SEM}'}"); sai.mkdir(parents=True, exist_ok=True); g = fila(lotes(SEM)); L = []; t0 = time.time()
 for s in range(passos):
     im, ac, tk, mk = next(g)
     obs = M.Observation(images={CAM: jnp.asarray(im, jnp.float32)/127.5-1}, image_masks={CAM: jnp.ones(lote, bool)}, state=jnp.zeros((lote, 32)), tokenized_prompt=jnp.asarray(tk), tokenized_prompt_mask=jnp.asarray(mk))

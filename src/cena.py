@@ -16,7 +16,7 @@ from scipy.spatial.transform import Rotation as R
 from libero.libero import benchmark, get_libero_path
 from libero.libero.envs import OffScreenRenderEnv
 
-ALVOS = {"alphabet_soup": np.array([-0.12, -0.24]), "tomato_sauce": np.array([0.05, -0.10])}
+ALVOS = {"alphabet_soup": np.array([-0.12, -0.24]), "tomato_sauce": np.array([0.05, -0.10]), "butter": np.array([-0.12, -0.24]), "cream_cheese": np.array([0.05, -0.10])}
 MAO0 = np.array([-0.148, 0.0])
 CAM0 = np.array([0.8965773716836134, 0.0, 0.65])
 NADA = [0, 0, 0, 0, 0, 0, -1]
