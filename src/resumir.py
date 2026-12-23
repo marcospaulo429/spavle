@@ -27,9 +27,19 @@ def giro(RA, RB, graus, nboot=10000):
     c = [{(r["pos"], r["pose"]): r["e"] for r in R if r["ok"]} for R in (RA, RB)]; k = set(c[0]) & set(c[1]); c = [{i: x[i] for i in sorted(k)} for x in c]
     ang = [A.eixo(A.cov_pool(np.array(list(x.values())), np.array([i[0] for i in x]))[0])[1] for x in c]; d = float(A.dif_eixo(ang[1], ang[0])); b = A.boot(c, nboot)
     ic = np.array(A.ic_eixo(b[:, 1, 1]-b[:, 0, 1], d)); return dict(pares=len(k), giro_graus=round(d, 1), coef=round(d/graus, 2), coef_ic=sorted((ic/graus).round(2).tolist()))
+def inclinacao(R, angs, minimo=100, nboot=10000):
+    """Medida principal da Fase 2: inclinacao do eixo (relativo a 0 grau) no angulo da camera, so com angulos validos."""
+    val = [a for a in angs if sum(r["ok"] for r in R if r["angulo"] == a) >= minimo]
+    if 0 not in val or len(val) < 2: return dict(validos=val)
+    val = [0]+[a for a in val if a]; c = [{(r["pos"], r["pose"]): r["e"] for r in R if r["ok"] and r["angulo"] == a} for a in val]
+    k = set.intersection(*map(set, c)); c = [{i: x[i] for i in sorted(k)} for x in c]; x = np.array(val, float); xc = x-x.mean()
+    ang = np.array([A.eixo(A.cov_pool(np.array(list(y.values())), np.array([i[0] for i in y]))[0])[1] for y in c]); d = A.dif_eixo(ang, ang[0])
+    b = A.boot(c, nboot)[:, :, 1]; db = d + A.dif_eixo(b-b[:, :1], d); i = db@xc/(xc@xc)
+    return dict(validos=val, pares=len(k), eixo_rel=d.round(1).tolist(), inclinacao=round(float(d@xc/(xc@xc)), 2), ic=np.percentile(i, [2.5, 97.5]).round(2).tolist())
 if __name__ == "__main__":
     R = ler(sys.argv[1], 1 if "--comando" in sys.argv else 5, "--atual" in sys.argv); angs = sorted({r["angulo"] for r in R}, key=lambda x: (x is not None, x))
     for a in angs: print(a, json.dumps(metricas([r for r in R if r["angulo"] == a]), ensure_ascii=False))
     if 0 in angs:
         for a in angs:
             if a: print("giro", a, giro([r for r in R if r["angulo"] == 0], [r for r in R if r["angulo"] == a], a))
+        print("inclinacao", json.dumps(inclinacao(R, angs)))
