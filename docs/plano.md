@@ -13,7 +13,8 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Fase 2, modelo `varias`: concluído (23/12).** Inclinação 0,98 [0,35; 1,64]: gira com a câmera. Com a posição atual do alvo, 0,61 [0,40; 0,84]: parcial. Ver `resultados/fase2.md`.
 - **Fase 2, modelo `uma`: concluído (23/12).** Inclinação 0,17 [−0,26; 0,73]: não gira. Parte do treino 0,59 em 0°. A diferença para o `varias` nos ângulos comuns não é significativa. **Fase 2 completa.**
 - **Robustez, partes 1 e 2: concluídas (23/12).** Butter gira (0,98 [0,64; 1,29]); tomato sauce impreciso; cream cheese não gira. A mancha não segue a linha mão-objeto. Confirmação forte não atingida. Ver `resultados/robustez.md`. Parte 3 (semente 43): interrompida no começo e adiada para depois dos 10 objetos (23/12, decisão do Marcos); recomeça do zero, com as mesmas definições.
-- **Experimento de origem (10 objetos):** em execução.
+- **Experimento de origem (10 objetos): concluído (23/12).** Pela medida principal, sem efeito de lugar (p = 0,43) e média 0,23 [−0,28; 0,69]. Contra a posição do alvo no fechamento, giro parcial de cerca de 0,6 em 8 de 10. Ver `resultados/origem.md`.
+- **Confirmação com a semente 43 nos 10 objetos:** treinando; definições abaixo.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
 - **Ordem (confirmada pelo Marcos):** Fase 1 enxuta (passos 1 a 4), depois Fase 2, seja qual for o sinal da Fase 1; a 1B fica para o fim, com o tempo que sobrar.
@@ -115,6 +116,16 @@ Já conhecidos ao definir: lata e butter giram (grade ±5 cm, lugar A); tomato s
 - **Pergunta 3, geral:** quantos dos 10 giram, não giram, são parciais ou imprecisos, e a média com intervalo.
 - **Medida secundária, criada agora:** um giro comum por grupo, ajustado sobre a covariância com ângulo dobrado, em que mancha redonda pesa pouco. Serve porque o eixo de mancha redonda é mal definido. Não substitui a principal.
 - **Limites conhecidos:** lugar vem junto com o conjunto de objetos e com os vizinhos da cena. Efeito de lugar aqui não prova que a causa é a posição em si. Como 4 dos 10 objetos motivaram a hipótese, também se reporta a pergunta 1 só com os 6 inéditos (descritivo: o menor p possível é 0,10).
+
+## Confirmação com a semente 43 (definida em 23/12, 21h30, antes de qualquer teste desse modelo)
+
+**Por que muda a medida principal:** no experimento de origem, o erro contra a posição inicial do alvo mistura mira com empurrão (5 a 24% das execuções empurram mais de 0,5 cm em 0°), e várias manchas ficam redondas, sem eixo definido. A troca foi decidida depois de ver os dados da semente 42; por isso **só vale como confirmação nos dados da semente 43**, ainda inexistentes.
+
+- **O que roda:** os 10 objetos, ±2,5 cm, 5 ângulos, 144 por ângulo, com o segundo treino. A alphabet soup a ±5 cm, já prevista, também roda e é reportada.
+- **Medida principal:** giro comum aos 10 objetos (ajuste com ângulo dobrado, `src/origem.py`), com o erro contra a posição do alvo **no fechamento**; intervalo por reamostragem de objetos, posições e poses.
+- **Previsão, da semente 42:** 0,59 [0,42; 0,74].
+- **Critério:** exclui 0 = confirmado que a câmera influencia a direção. Se também excluir 1, o giro é parcial. Se incluir 0, não confirmado.
+- **Também se reporta, qualquer que seja o resultado:** a medida antiga (posição inicial), o primeiro comando, só as execuções sem empurrão, e cada objeto separadamente.
 
 ## Fase 3: reforço (se der tempo)
 
