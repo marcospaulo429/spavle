@@ -9,7 +9,7 @@ Definições em `docs/plano.md`, fixadas antes dos dados (commit dfdb0c7). Dados
 | alphabet soup (Fase 2) | −0,12; −0,24; ±5 cm | 0,98 [0,35; 1,64] | gira | 0,61 [0,40; 0,84], parcial |
 | **butter** | −0,12; −0,24; ±5 cm | **0,98 [0,64; 1,29]** | **gira** | 0,78 [0,44; 1,09], gira |
 | **tomato sauce** | 0,05; −0,10; ±2,5 cm | **0,49 [−1,18; 1,25]** | **impreciso** | 0,76 [−0,44; 1,55], impreciso |
-| **cream cheese** | 0,05; −0,10; ±2,5 cm | **−0,33 [−0,84; 0,23]** | **não gira** | −0,15 [−1,18; 0,78], impreciso |
+| **cream cheese** | 0,05; −0,10; ±2,5 cm | **−0,33 [−0,84; 0,23]** | **não gira** | −0,15 [−1,18; 0,78], não gira |
 
 Eixo da mancha (alongamento) em cada ângulo da câmera:
 
@@ -42,6 +42,13 @@ Eixo da mancha (alongamento) em cada ângulo da câmera:
 
 **Exploratório:** o centro da mancha anda com a mão, cerca de 4,5 cm para cada 10 cm. O modelo não corrige totalmente um começo diferente.
 
-## 3. Segundo treino (semente 43)
+## 3. Segundo treino (semente 43), concluído em 24/12
 
-Adiado para depois do experimento dos 10 objetos. A primeira tentativa foi interrompida por volta do passo 1.000, sem checkpoint.
+A primeira tentativa foi interrompida por volta do passo 1.300, sem checkpoint; esta recomeçou do zero, com 15.000 passos.
+
+| Condição | Alvo na posição inicial | Alvo no fechamento | Primeiro comando |
+|---|---|---|---|
+| alphabet soup, ±5 cm | 0,35 [−0,22; 0,83], não gira | 0,58 [0,28; 0,83], parcial | 0,48 [−0,10; 1,28], impreciso |
+| tomato sauce, ±2,5 cm | −1,32 [−2,65; 0,01], não gira | −1,23 [−2,06; −0,55], sentido contrário | 0,92 [−0,08; 2,09], impreciso |
+
+**A confirmação forte, definida na posição inicial, falhou nos dois objetos.** O 0,98 da lata no primeiro treino não se repetiu nessa medida; no fechamento, repetiu (0,61 e 0,58). O teste com os 10 objetos está em `resultados/resumo_final.md`.
