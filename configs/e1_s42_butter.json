@@ -1,0 +1,11 @@
+{
+ "objeto": "butter",
+ "modelo": "pi05",
+ "ckpt": "runs/fase2/1_treino_varias/params_15000",
+ "angulos": [
+  45,
+  -45
+ ],
+ "passo_grade": 0.025,
+ "saida": "exp1_45/s42/butter"
+}

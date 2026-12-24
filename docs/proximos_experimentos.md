@@ -1,4 +1,4 @@
-# Próximos experimentos (proposta de 24/12/2026, aguardando o Marcos)
+# Próximos experimentos (aprovados pelo Marcos em 24/12/2026)
 
 **História do paper:** com uma câmera só, o erro de um VLA é maior na linha de visão, e por isso gira quando a câmera gira. O restante da direção é fixo e pode ser herdado das demonstrações. Cada experimento abaixo tenta derrubar uma parte disso.
 

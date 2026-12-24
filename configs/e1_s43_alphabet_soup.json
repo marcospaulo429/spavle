@@ -1,0 +1,11 @@
+{
+ "objeto": "alphabet_soup",
+ "modelo": "pi05",
+ "ckpt": "runs/fase2/1_treino_varias_s43/params_15000",
+ "angulos": [
+  45,
+  -45
+ ],
+ "passo_grade": 0.025,
+ "saida": "exp1_45/s43/alphabet_soup"
+}
