@@ -1,4 +1,4 @@
-"""uso: python src/fase2_treinar.py <uma|varias> <passos> <lote> [--teste] [--semente N]"""
+"""uso: python src/fase2_treinar.py <uma|varias|redonda|comprida|duas> <passos> <lote> [--teste] [--semente N]"""
 import os, sys, time, json
 os.environ.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.95"); sys.path.insert(0, "third_party/openpi/scripts")
 import numpy as np, jax, jax.numpy as jnp, functools, threading, queue
@@ -11,14 +11,18 @@ if not (D/"norma.json").exists():
     a = np.concatenate([z["acao"] for z in Z]); (D/"norma.json").write_text(json.dumps(dict(q01=np.quantile(a, .01, 0).tolist(), q99=np.quantile(a, .99, 0).tolist())))
 lo, hi = norma(); ACT = [(z["acao"]-lo)/(hi-lo+1e-6)*2-1 for z in Z]; DEMO = [z["demo"] for z in Z]; TK = [tokens(j["instrucao"]) for j in J]
 IDX = np.array([(t, k) for t in range(10) for k in range(len(ACT[t]))])
+if modo in ("redonda", "comprida"):      # experimento 3: 25 das 50 demos por objeto
+    SEL = json.loads((D/"selecao_demos.json").read_text()); IDX = np.array([(t, k) for t, k in IDX if DEMO[t][k] in SEL[J[t]["objeto"]][modo]])
+I2 = [np.load(D/f"{i}_img2.npy", mmap_mode="r") for i in range(10)] if modo == "duas" else None; assert (modo == "duas") == (len(CAMS) == 2); print("quadros", len(IDX), flush=True)
 def lotes(seed):
     r = np.random.default_rng(seed)
     while True:
         for b in np.array_split(p := r.permutation(len(IDX)), len(IDX)//lote):
-            b = b[:lote]; im = np.empty((lote, 224, 224, 3), np.uint8); ac = np.zeros((lote, H, 32), np.float32); tk = np.empty((lote, NTOK), np.int32); mk = np.empty((lote, NTOK), bool)
+            b = b[:lote]; im = np.empty((len(CAMS), lote, 224, 224, 3), np.uint8); ac = np.zeros((lote, H, 32), np.float32); tk = np.empty((lote, NTOK), np.int32); mk = np.empty((lote, NTOK), bool)
             for n, (t, k) in enumerate(IDX[b]):
                 # 'varias': vista original em 20% das vezes, orbitada em 80%. 'uma': sempre a original.
-                im[n] = I[t][k, r.integers(5) if modo == "varias" else 0]; fim = np.searchsorted(DEMO[t][k:k+H] != DEMO[t][k], True) if (DEMO[t][k:k+H] != DEMO[t][k]).any() else len(DEMO[t][k:k+H])
+                v = 0 if modo == "uma" else r.integers(5); im[0, n] = I[t][k, v]; fim = np.searchsorted(DEMO[t][k:k+H] != DEMO[t][k], True) if (DEMO[t][k:k+H] != DEMO[t][k]).any() else len(DEMO[t][k:k+H])
+                if I2: im[1, n] = I2[t][k, v]
                 x = ACT[t][k:k+fim]; ac[n, :fim, :7] = x
                 if fim < H: ac[n, fim:, :7] = (0-lo)/(hi-lo+1e-6)*2-1; ac[n, fim:, 6] = x[-1, 6]      # fim da demo: parado, garra mantida
                 tk[n], mk[n] = TK[t]
@@ -32,7 +36,7 @@ passo = jax.jit(functools.partial(T.train_step, cfg), donate_argnums=(1,))
 sai = RAIZ/"runs/fase2"/("0_teste" if teste else f"1_treino_{modo}{'' if SEM == 42 else f'_s{SEM}'}"); sai.mkdir(parents=True, exist_ok=True); g = fila(lotes(SEM)); L = []; t0 = time.time()
 for s in range(passos):
     im, ac, tk, mk = next(g)
-    obs = M.Observation(images={CAM: jnp.asarray(im, jnp.float32)/127.5-1}, image_masks={CAM: jnp.ones(lote, bool)}, state=jnp.zeros((lote, 32)), tokenized_prompt=jnp.asarray(tk), tokenized_prompt_mask=jnp.asarray(mk))
+    obs = M.Observation(images={c: jnp.asarray(im[j], jnp.float32)/127.5-1 for j, c in enumerate(CAMS)}, image_masks={c: jnp.ones(lote, bool) for c in CAMS}, state=jnp.zeros((lote, 32)), tokenized_prompt=jnp.asarray(tk), tokenized_prompt_mask=jnp.asarray(mk))
     estado, info = passo(r1, estado, (obs, jnp.asarray(ac))); L.append(info["loss"])
     if s == 2: t0 = time.time()
     if (s+1) % (5 if teste else 100) == 0:

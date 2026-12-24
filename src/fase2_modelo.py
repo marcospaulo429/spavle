@@ -1,10 +1,10 @@
 """pi0.5 so com a camera de cena (sem punho) e LoRA, sobre o openpi."""
-import json, pathlib, numpy as np
+import json, os, pathlib, numpy as np
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 from openpi.models import model as M, pi0_config, tokenizer
 import openpi.training.config as C, openpi.training.optimizer as O, openpi.training.weight_loaders as W
-CAM = "base_0_rgb"
-M.preprocess_observation.__kwdefaults__["image_keys"] = (CAM,)     # so uma imagem entra no modelo: menos memoria e nenhum punho
+CAM = "base_0_rgb"; CAMS = (CAM, "cena2_0_rgb") if os.environ.get("DUAS_CAMERAS") else (CAM,)      # experimento 4: segunda camera de cena
+M.preprocess_observation.__kwdefaults__["image_keys"] = CAMS     # so uma imagem entra no modelo: menos memoria e nenhum punho
 H = 10; NTOK = 32     # prompts tem poucos tokens; o resto seria so preenchimento mascarado
 def config(nome, passos, lote, exp="spavle"):
     m = pi0_config.Pi0Config(pi05=True, action_horizon=H, discrete_state_input=False, paligemma_variant="gemma_2b_lora", action_expert_variant="gemma_300m_lora")

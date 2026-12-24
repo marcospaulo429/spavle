@@ -74,3 +74,17 @@ class Pi05:
         a = np.array(self.q.popleft(), float); a[6] = 1. if a[6] > 0 else -1.
         return np.clip(a, -1, 1)
 POLITICAS["pi05"] = Pi05
+
+class Pi05Duas(Pi05):
+    """Experimento 4: segunda camera de cena, a principal girada 90 graus em torno do centro do treino. Precisa do servidor com DUAS_CAMERAS=1."""
+    def agir(self, obs, instr):
+        if not self.q:
+            from scipy.spatial.transform import Rotation as R
+            s = self.cena.sim; c = s.model.camera_name2id("agentview"); p0, q0 = s.model.cam_pos[c].copy(), s.model.cam_quat[c].copy(); g = R.from_euler("z", 90, degrees=True); e = np.array([*self.cena.centro, 0.])
+            s.model.cam_pos[c] = e+g.apply(p0-e); s.model.cam_quat[c] = (g*R.from_quat(q0[[1, 2, 3, 0]])).as_quat()[[3, 0, 1, 2]]; s.forward()
+            i2 = s.render(camera_name="agentview", height=256, width=256)[::-1, ::-1]; s.model.cam_pos[c], s.model.cam_quat[c] = p0, q0; s.forward()
+            red = lambda x: self.cv2.resize(x, (224, 224), interpolation=self.cv2.INTER_AREA)
+            self.con.send((np.stack([red(obs["agentview_image"][::-1, ::-1]), red(i2)]), instr, self.n)); self.n += 1; self.q.extend(self.con.recv()[:5])
+        a = np.array(self.q.popleft(), float); a[6] = 1. if a[6] > 0 else -1.
+        return np.clip(a, -1, 1)
+POLITICAS["pi05-duas"] = Pi05Duas

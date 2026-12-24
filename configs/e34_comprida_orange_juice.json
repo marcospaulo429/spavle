@@ -1,0 +1,14 @@
+{
+ "objeto": "orange_juice",
+ "modelo": "pi05",
+ "ckpt": "runs/fase2/1_treino_comprida/params_15000",
+ "angulos": [
+  0,
+  15,
+  -15,
+  30,
+  -30
+ ],
+ "passo_grade": 0.025,
+ "saida": "exp3_comprida/orange_juice"
+}

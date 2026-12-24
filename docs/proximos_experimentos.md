@@ -10,7 +10,7 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
 |---|---|---|---|---|
 | 1 | Câmera a ±45°, nos dois treinos, 10 objetos | São mesmo duas partes ou um giro só? | ~4 h | não |
 | 2 | Modelo de uma vista, 10 objetos | O efeito existe sem treino com várias câmeras? | ~5 h | não |
-| 3 | Demos com mancha redonda x demos sorteadas | A parte fixa vem das demos? | ~22 h | 2 treinos |
+| 3 | Demos com mancha redonda x comprida | A parte fixa vem das demos? | ~22 h | 2 treinos |
 | 4 | Duas câmeras de cena a 90° | O erro na linha de visão diminui? | ~14 h, estimativa grosseira | 1 treino |
 | 5 | Segundo VLA sem câmera de punho | Vale fora do π0.5? | só após piloto | provável |
 
@@ -18,9 +18,11 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
 
 1. **±45°.** Os modelos são ajustados só em 0°, ±15° e ±30° (já existentes) e preveem os dados novos. Duas partes preveem mancha mais redonda em ±45°; giro único prevê a mesma forma. Vence o de menor erro nos dois treinos; se divergirem, fica em aberto. O treino viu vistas de até ±45°, então este é o limite.
 2. **Uma vista** (0°, ±15°, ±30°). `g` exclui 0: o efeito não depende de treinar com várias câmeras. `g` inclui 0 e a diferença pareada para o `varias` exclui 0: depende. Outro caso: impreciso. Precisão esperada do `g`: desvio de 0,03 a 0,04 no `varias`, provavelmente pior aqui, porque este modelo pega menos (8 a 20% na lata).
-3. **Demos.** 25 das 50 demos por objeto, escolhidas para a mancha ficar redonda, contra 25 sorteadas, com a mesma receita e semente. Já conferido na CPU: a força da mancha cai de 0,51–0,87 para 0,00–0,27. Previsão: `|f|` cai e `g` não muda. Se `|f|` não mudar, as demos não são a causa. Limite: a seleção também reduz o espalhamento das demos, então é preciso reportá-lo.
-4. **Duas câmeras.** Previsão: `g` cai em relação ao `varias`. É a consequência prática do paper: se a causa é profundidade, uma segunda vista corrige.
+3. **Demos** (desenho melhorado em 24/12, antes de treinar). 25 das 50 demos por objeto em dois conjuntos: `redonda`, sem direção, e `comprida`, com a direção e a força das demos completas. Os dois foram casados em tamanho da mancha, erro médio e duração (`src/selecao_demos.py`). O controle era um sorteio; mudou porque a seleção redonda também reduz o espalhamento, e o sorteio misturaria as duas causas. Medida: `f` projetada na direção de `f` dos dois `varias`, `redonda` menos `comprida`. Exclui 0 para baixo: a parte fixa vem das demos. Inclui 0: não demonstrado. `g` é reportado; a previsão é que não mude. Limites: a lata e o tomato sauce não ficaram totalmente redondos; os conjuntos têm 13 a 18 demos em comum, o que reduz o contraste.
+4. **Duas câmeras.** A segunda fica a 90° da principal e gira junto. Mesma receita do `varias`, com duas imagens. Medida: `g` do modelo de duas câmeras menos `g` do `varias`, pareada, contra cada semente. Exclui 0 para baixo nas duas: a segunda câmera reduz o erro na linha de visão. Inclui 0: não demonstrado. Limite: `g` normaliza pelo tamanho da mancha; reportar também o espalhamento em cm e a taxa de pega.
 5. **Segundo VLA.** Candidato a discutir: SmolVLA, por ser pequeno. Piloto primeiro: só segue se tiver pelo menos 100 de 144 fechamentos válidos em 0° e ±30°. **Trocar de modelo exige aprovação do Marcos.**
+
+Análise de 1 a 4 em `src/experimentos.py`, escrita antes dos dados.
 
 Resultado negativo em qualquer um entra no paper.
 

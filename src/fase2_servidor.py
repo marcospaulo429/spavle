@@ -11,7 +11,7 @@ while True:
     c = srv.accept()
     try:
         while True:
-            im, instr, semente = c.recv(); tk, mk = tokens(instr)
-            o = M.Observation(images={CAM: jnp.asarray(im[None], jnp.float32)/127.5-1}, image_masks={CAM: jnp.ones(1, bool)}, state=jnp.zeros((1, 32)), tokenized_prompt=jnp.asarray(tk[None]), tokenized_prompt_mask=jnp.asarray(mk[None]))
+            im, instr, semente = c.recv(); im = im if im.ndim == 4 else im[None]; assert len(im) == len(CAMS); tk, mk = tokens(instr)
+            o = M.Observation(images={k: jnp.asarray(im[j:j+1], jnp.float32)/127.5-1 for j, k in enumerate(CAMS)}, image_masks={k: jnp.ones(1, bool) for k in CAMS}, state=jnp.zeros((1, 32)), tokenized_prompt=jnp.asarray(tk[None]), tokenized_prompt_mask=jnp.asarray(mk[None]))
             a = np.asarray(ag(jax.random.key(semente), o))[0, :, :7]; c.send((a+1)/2*(hi-lo+1e-6)+lo)
     except EOFError: pass
