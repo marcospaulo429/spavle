@@ -46,3 +46,5 @@ Resultado negativo em qualquer um entra no paper.
 ## Formato
 
 O [site do SpaVLE](https://spavle-iclr-2027.github.io/) confirma o prazo de 25/01 (AoE) e oferece: regular (até 9 páginas), curto (até 4), tiny (até 2) e Spatial Failure Atlas (até 2, uma falha espacial nova e reproduzível, com pelo menos 10 exemplos). Sugestão: **curto, 4 páginas**. O Atlas é a alternativa se os experimentos novos falharem. Revisão duplo-cega, modelo LaTeX do ICLR 2027, sem anais.
+
+**Uso de IA (FAQ do SpaVLE e modelo do ICLR 2027, lidos em 24/12):** é permitido usar IA na escrita e na pesquisa, com declaração obrigatória. Artigos feitos só por IA não são aceitos, e o texto precisa ser **principalmente de autoria humana**. Então o texto gerado aqui é rascunho: o Marcos escreve a versão final, e a declaração descreve o uso real (código, execução, análise e rascunho). O modelo de LaTeX está em `artigo/`; o compilador, em `envs/tectonic/tectonic`.
