@@ -11,7 +11,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. We rotate only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects and compare the shape of the error cloud across views. The cloud is elongated, and it follows the camera only in part: about half a degree per degree of camera rotation, in two independently trained policies. A simple decomposition explains this. One component stays fixed on the table; the other is stretched along the camera's line of sight, as expected if a single camera leaves depth poorly resolved. Fitted on views up to $\pm30^\circ$, the decomposition predicts error shape at held-out $\pm45^\circ$ views better than a single rotating cloud. \pending{one sentence each on Experiments 2--5}
+Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. We rotate only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects and compare the shape of the error cloud across views. The cloud is elongated, and it follows the camera only in part: about half a degree per degree of camera rotation, in two independently trained policies. A simple decomposition explains this. One component stays fixed on the table; the other is stretched along the camera's line of sight, as expected if a single camera leaves depth poorly resolved. Fitted on views up to $\pm30^\circ$, the decomposition predicts error shape at held-out $\pm45^\circ$ views better than a single rotating cloud. \pending{one sentence each on Experiments 3--5}
 \end{abstract}
 
 \section{Introduction}
@@ -70,7 +70,11 @@ B & 0.58 \ci{0.46}{0.74} & 0.35 \ci{0.28}{0.42} & 0.24 \ci{0.14}{0.33} & \textbf
 
 \textbf{Two parts predict new views.} If the cloud simply turned at half speed, its elongation would not change with the view. If it has two parts, they should partly cancel as the camera moves away, leaving a rounder cloud. Figure~\ref{fig:main}b shows the second pattern. At $\pm45^\circ$ the two-part model has the lowest prediction error in both policies. Its margin over a single rotation excludes zero in A (\ci{-0.35}{-0.01}) but not in B (\ci{-0.30}{0.06}).
 
-\textbf{Other sources.} Shifting the hand's start by $\pm10$\,cm does not turn the cloud towards the hand--object line (slope 0.11 \ci{-0.25}{0.64}; one object, policy A). \pending{Exp. 2: policy trained on one view only. Exp. 3: fixed part vs.\ shape of the demonstrations. Exp. 4: second camera at $90^\circ$. Exp. 5: SmolVLA \citep{shukor2025smolvla}.}
+\textbf{Other sources.} Shifting the hand's start by $\pm10$\,cm does not turn the cloud towards the hand--object line (slope 0.11 \ci{-0.25}{0.64}; one object, policy A). 
+
+\textbf{Training on many views is not required.} A third policy, trained only on the original view, also has a camera part along the line of sight ($g=0.31$ \ci{0.19}{0.42}). It differs in one respect: an equally large sideways part ($0.35$ \ci{0.22}{0.44}) places the axis about $24^\circ$ off the line of sight. This policy rarely grasps from new views (0--17\%, against 57\% from the original) and misses by several centimetres, so its errors mix imprecision with failure to interpret the view. Poor depth alone does not explain them.
+
+\pending{Exp. 3: fixed part vs.\ shape of the demonstrations. Exp. 4: second camera at $90^\circ$. Exp. 5: SmolVLA \citep{shukor2025smolvla}.}
 
 \section{Discussion and limitations}
 Part of what looks like random imprecision in a single-camera VLA has a direction, and that direction can be moved by moving the camera. A practical reading is that camera placement chooses where a policy is least precise, so the line of sight should not coincide with the axis on which a grasp tolerates least error. We have not tested this recommendation.

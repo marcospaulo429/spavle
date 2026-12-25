@@ -18,3 +18,19 @@ Os modelos são ajustados em 0°, ±15° e ±30° e preveem ±45°. Erro relativ
 - Todos os ângulos são válidos. Pegou em +45° e −45°: 56% e 65% (treino 42); 60% e 66% (treino 43).
 
 Reproduzir: `src/experimentos.py 1 [--fechamento]`. Brutos em `runs/exp1_45/`; checkpoints `runs/fase2/1_treino_varias{,_s43}/params_15000`.
+
+## 2. Modelo treinado com uma vista só (concluído em 25/12; 7.200 execuções, todas presentes)
+
+| Medida | Uma vista | `varias` 42 | `varias` 43 |
+|---|---|---|---|
+| **`g` na linha de visão (principal, 2 cm acima)** | **0,31 [0,19; 0,42]** | 0,34 [0,27; 0,40] | 0,35 [0,28; 0,42] |
+| `g` de lado | **0,35 [0,22; 0,44]** | 0,00 [−0,05; 0,04] | −0,04 [−0,09; 0,03] |
+| Giro comum, 2 cm acima | 0,64 [0,38; 0,96] | 0,58 [0,46; 0,70] | 0,58 [0,44; 0,74] |
+| `g` na linha de visão, fechamento | 0,24 [0,10; 0,37] | 0,35 [0,27; 0,43] | 0,35 [0,27; 0,42] |
+| Giro comum, fechamento | 0,30 [0,04; 0,64] | 0,60 [0,42; 0,74] | 0,52 [0,34; 0,66] |
+
+- **Critério atingido:** `g` exclui 0, então o efeito não depende de treinar com várias vistas. Diferença pareada para os `varias`: −0,03 [−0,18; 0,11] e −0,05 [−0,19; 0,11].
+- **Ressalva importante:** aqui a parte da câmera não aponta para a linha de visão. A parte de lado é igualmente grande, o que põe o eixo uns 24° fora dela. A explicação por profundidade não basta para este modelo.
+- **Contexto:** fora da vista de treino ele quase não pega (57% em 0°; 7%, 7%, 17% e 0% em −30°, −15°, +15° e +30°) e erra por 3 a 10 cm em média. O erro com a câmera girada mistura imprecisão com não reconhecer a vista.
+- **Ausentes:** lata, milk e bbq sauce em +30° têm menos de 100 fechamentos válidos (88, 90 e 70) e ficam fora. Ketchup e milk têm só 28 a 75 amostras em −15° e −30° na medida principal, porque muitas vezes o objeto já se moveu.
+- **Exploratório (`src/conferir_exp2.py`):** exigir 50, 72 ou 100 amostras não muda `g` (0,32 a 0,33 na linha, 0,36 de lado). Só até ±15°, `g` é 0,42 [0,20; 0,62] na linha e 0,15 [−0,04; 0,30] de lado: o desvio vem sobretudo dos ângulos mais distantes do treino.
