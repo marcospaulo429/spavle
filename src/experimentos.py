@@ -49,6 +49,6 @@ if __name__ == "__main__":
             f, g = fg(list(Y), objs, N); print("  so +-45: f", round(abs(f), 2), "g", g.round(2))
     else:
         M42, M43 = carrega(v42, A5, fech), carrega(v43, A5, fech); u = fg([tens(M42[o]) for o in objs]+[tens(M43[o]) for o in objs], objs*2, A5)[0]; u /= abs(u); print("direcao de f nos dois varias:", eixo(u))
-        novo = {"2": {"uma vista": "exp2_uma"}, "3": {"demos compridas": "exp3_comprida", "demos redondas": "exp3_redonda"}, "4": {"duas cameras": "exp4_duas"}}[e]; N = {k: carrega(lambda o, p=p: f"runs/{p}/{o}", A5, fech) for k, p in novo.items()}
+        novo = {"2": {"uma vista": "exp2_uma"}, "3": {"demos compridas": "exp3_comprida", "demos redondas": "exp3_redonda"}, "4": {"duas cameras": "exp4_duas"}, "5": {"smolvla": "exp5_smolvla"}}[e]; N = {k: carrega(lambda o, p=p: f"runs/{p}/{o}", A5, fech) for k, p in novo.items()}
         compara(N if e == "3" else {"varias s42": M42, **N}, A5, u)
         if e != "3": compara({"varias s43": M43, **N}, A5, u)

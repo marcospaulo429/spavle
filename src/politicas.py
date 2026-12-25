@@ -88,3 +88,6 @@ class Pi05Duas(Pi05):
         a = np.array(self.q.popleft(), float); a[6] = 1. if a[6] > 0 else -1.
         return np.clip(a, -1, 1)
 POLITICAS["pi05-duas"] = Pi05Duas
+
+class Smol(Pi05): """Experimento 5: mesmo cliente, servido por smol_servidor.py."""
+POLITICAS["smolvla"] = Smol

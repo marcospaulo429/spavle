@@ -1,0 +1,88 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+% RASCUNHO gerado com IA. A versao enviada precisa ser escrita principalmente por humanos (regra do SpaVLE).
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+\usepackage{hyperref,url,graphicx,booktabs,xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[pending: #1]}}
+\newcommand{\ci}[2]{{\small[#1,\,#2]}}
+\title{Where Does the Direction of a VLA's \\ Reaching Error Come From?}
+\author{Anonymous authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. We rotate only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects and compare the shape of the error cloud across views. The cloud is elongated, and it follows the camera only in part: about half a degree per degree of camera rotation, in two independently trained policies. A simple decomposition explains this. One component stays fixed on the table; the other is stretched along the camera's line of sight, as expected if a single camera leaves depth poorly resolved. Fitted on views up to $\pm30^\circ$, the decomposition predicts error shape at held-out $\pm45^\circ$ views better than a single rotating cloud. \pending{one sentence each on Experiments 2--5}
+\end{abstract}
+
+\section{Introduction}
+When a VLA policy misses an object, the miss has a direction. That direction is informative: errors along the camera's viewing axis suggest poor depth, errors that stay put on the table suggest something inherited from the demonstrations or the workspace. Success rates, the standard measure in robustness studies of VLAs \citep{fei2025liberoplus,cho2026vmvla}, discard this information.
+
+We treat the question as an intervention. If a factor sets the direction of the error, moving that factor alone should move the error with it. We mainly intervene on the camera, and also on the hand's starting point and the training data. Our contributions are:
+\begin{itemize}\itemsep0pt\vspace{-4pt}
+\item a measurement protocol for the \emph{shape} of reaching error, with matched object positions and starting poses across camera views;
+\item evidence, repeated in a second training run under a criterion fixed beforehand, that error direction follows the camera partially;
+\item a two-part description, one part fixed on the table and one along the line of sight, that predicts unseen camera angles.
+\end{itemize}
+
+\section{Related work}
+Viewpoint changes sharply reduce VLA success \citep{fei2025liberoplus}, and recent work trains policies to resist them \citep{cho2026vmvla,nakura2026viewpoint}. Others attribute failures to image corruptions \citep{sobolewski2026attribution} or map the table positions where policies fail \citep{an2026blind}. These studies ask whether a policy fails; we ask in which direction it errs. Depth ambiguity has been named as a limit of VLA spatial understanding \citep{xiao2026action}; we test a signature it should leave in behaviour. The question has a human counterpart: directional biases in reaching have been traced to misaligned visual and body reference frames \citep{wang2024motor}. We found no earlier work that rotates only the camera and measures the direction of the final error.
+
+\section{Method}
+\textbf{Policy.} We fine-tune $\pi_{0.5}$ \citep{pi05} with LoRA \citep{hu2021lora} on the ten LIBERO-Object tasks \citep{liu2023libero}, using one scene camera, no wrist camera and no robot state (15{,}000 steps, batch 32). Demonstrations are re-rendered from the original view (20\% of samples) and from views orbited by up to $\pm45^\circ$ (80\%). Two policies differ only in the random seed (A and B).
+
+\textbf{Intervention.} At test time the camera orbits the vertical axis through the training centre by $0,\pm15,\pm30$ degrees, later also $\pm45$. Every view uses the same 9 object positions ($\pm2.5$\,cm grid) and 16 starting poses of the hand, placed on circles so that they add no direction of their own: 144 episodes per object and view. Sampling noise is matched across views.
+
+\textbf{Error.} The error is the horizontal offset from object to hand. We read it when the hand last passes 2\,cm above its closing height, provided the object has not moved by more than 2\,mm, so contact cannot shape it. We also report it at the first sustained closure of the gripper.
+
+\textbf{Shape.} From the covariance $C$ of the error within each object position, pooled over positions, we form
+\begin{equation}
+t=\frac{C_{xx}-C_{yy}+2iC_{xy}}{C_{xx}+C_{yy}},\qquad t(\theta)=f+g\,e^{2i(\phi+\theta)} .
+\label{eq:t}
+\end{equation}
+The length of $t$ is the strength of the elongation (0 is round) and half its angle is the axis. The second expression is our decomposition: $f$ is fixed on the table, $\phi+\theta$ is the direction from object to camera, and $g$ moves with the camera. Real positive $g$ means elongation along the line of sight. We also report the \emph{common rotation}: the degrees the cloud turns per degree of camera, best shared by all objects (0 is fixed, 1 is locked to the camera). Brackets are 95\% bootstrap intervals over objects, positions and poses.
+
+\textbf{Order of decisions.} The closure measure was chosen after seeing policy A and tested on policy B with its criterion fixed in advance. The decomposition was found by exploring A and B at $\leq30^\circ$; its predictions at $\pm45^\circ$, and all later experiments, had measures and criteria fixed before data collection.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figuras/fig1.pdf}\vspace{-6pt}
+\caption{\textbf{Error follows the camera only in part.} (a) Average error spread over ten objects (one standard deviation, policy A) for each camera rotation. Dashed lines point to the camera. (b) Strength of the elongation, policies A (circles) and B (squares). The table\,+\,camera model is fitted to $\pm30^\circ$ or less (blue) and predicts the weaker elongation at $\pm45^\circ$ (orange); a single rotating cloud predicts no change.}
+\label{fig:main}
+\end{figure}
+
+\section{Results}
+\textbf{The error follows the camera, partially.} The common rotation at closure is 0.59 \ci{0.42}{0.74} for policy A and 0.52 \ci{0.33}{0.65} for policy B. Both intervals exclude 0 and 1, which meets the criterion fixed for B. Shuffling camera labels gives values around 0 (95\% within $-0.17$ and $0.18$). The effect is not uniform: in B, six objects rotate partially, two fully, one is inconclusive, and tomato sauce turns the opposite way ($-1.23$ \ci{-2.06}{-0.55}), where its cloud is nearly round in two views.
+
+\textbf{It is present before contact and points along the line of sight.} Two centimetres above closure the common rotation is 0.58 in both policies (Table~\ref{tab:main}). The camera part lies along the line of sight, with almost nothing sideways ($0.00$ and $-0.04$). The error spreads 1.3--1.4\,cm along the line of sight and 0.70--0.75\,cm across it.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Shape of the error 2\,cm above closure (ten objects). $g$: part along the camera's line of sight. $|f|$: part fixed on the table. Prediction error is relative squared error at the held-out $\pm45^\circ$ views; lower is better.}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+& Common & & & \multicolumn{3}{c}{Prediction error at $\pm45^\circ$}\\ \cmidrule(lr){5-7}
+Policy & rotation & $g$ & $|f|$ & two-part & single rot. & camera only\\ \midrule
+A & 0.58 \ci{0.46}{0.68} & 0.34 \ci{0.27}{0.40} & 0.24 \ci{0.16}{0.32} & \textbf{0.13} & 0.30 & 0.71\\
+B & 0.58 \ci{0.46}{0.74} & 0.35 \ci{0.28}{0.42} & 0.24 \ci{0.14}{0.33} & \textbf{0.22} & 0.35 & 0.71\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Two parts predict new views.} If the cloud simply turned at half speed, its elongation would not change with the view. If it has two parts, they should partly cancel as the camera moves away, leaving a rounder cloud. Figure~\ref{fig:main}b shows the second pattern. At $\pm45^\circ$ the two-part model has the lowest prediction error in both policies. Its margin over a single rotation excludes zero in A (\ci{-0.35}{-0.01}) but not in B (\ci{-0.30}{0.06}).
+
+\textbf{Other sources.} Shifting the hand's start by $\pm10$\,cm does not turn the cloud towards the hand--object line (slope 0.11 \ci{-0.25}{0.64}; one object, policy A). \pending{Exp. 2: policy trained on one view only. Exp. 3: fixed part vs.\ shape of the demonstrations. Exp. 4: second camera at $90^\circ$. Exp. 5: SmolVLA \citep{shukor2025smolvla}.}
+
+\section{Discussion and limitations}
+Part of what looks like random imprecision in a single-camera VLA has a direction, and that direction can be moved by moving the camera. A practical reading is that camera placement chooses where a policy is least precise, so the line of sight should not coincide with the axis on which a grasp tolerates least error. We have not tested this recommendation.
+
+The evidence has clear limits. It comes from one simulator and ten objects of similar scale, \pending{one or two model families}. An elongated cloud along the line of sight is what poor depth would produce, but we do not measure depth inside the model. OpenVLA \citep{kim2024openvla} rarely grasped once the camera moved, so it could not be tested, and a policy with a wrist camera showed no rotation in a one-object test ($-0.08$ \ci{-0.39}{0.35}).
+
+\section*{Reproducibility statement}
+Code, configurations, seeds, per-episode logs and the criteria written before each experiment will be released with the paper. All experiments ran on a single 24\,GB GPU.
+
+\section*{LLM use disclosure}
+\pending{To be finalised by the authors. Draft: a large language model agent wrote most of the experiment and analysis code, ran the experiments, proposed analyses, searched the literature and drafted text. The authors set the research question, approved the plan, and wrote and verified the final manuscript.}
+
+\bibliography{refs}
+\bibliographystyle{iclr2027_conference}
+\end{document}

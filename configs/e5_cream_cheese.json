@@ -1,0 +1,14 @@
+{
+ "objeto": "cream_cheese",
+ "modelo": "smolvla",
+ "ckpt": "runs/exp5_smolvla/final.safetensors",
+ "angulos": [
+  0,
+  30,
+  -30,
+  15,
+  -15
+ ],
+ "passo_grade": 0.025,
+ "saida": "exp5_smolvla/cream_cheese"
+}

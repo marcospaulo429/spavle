@@ -20,11 +20,28 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
 2. **Uma vista** (0°, ±15°, ±30°). `g` exclui 0: o efeito não depende de treinar com várias câmeras. `g` inclui 0 e a diferença pareada para o `varias` exclui 0: depende. Outro caso: impreciso. Precisão esperada do `g`: desvio de 0,03 a 0,04 no `varias`, provavelmente pior aqui, porque este modelo pega menos (8 a 20% na lata).
 3. **Demos** (desenho melhorado em 24/12, antes de treinar). 25 das 50 demos por objeto em dois conjuntos: `redonda`, sem direção, e `comprida`, com a direção e a força das demos completas. Os dois foram casados em tamanho da mancha, erro médio e duração (`src/selecao_demos.py`). O controle era um sorteio; mudou porque a seleção redonda também reduz o espalhamento, e o sorteio misturaria as duas causas. Medida: `f` projetada na direção de `f` dos dois `varias`, `redonda` menos `comprida`. Exclui 0 para baixo: a parte fixa vem das demos. Inclui 0: não demonstrado. `g` é reportado; a previsão é que não mude. Limites: a lata e o tomato sauce não ficaram totalmente redondos; os conjuntos têm 13 a 18 demos em comum, o que reduz o contraste.
 4. **Duas câmeras.** A segunda fica a 90° da principal e gira junto. Mesma receita do `varias`, com duas imagens. Medida: `g` do modelo de duas câmeras menos `g` do `varias`, pareada, contra cada semente. Exclui 0 para baixo nas duas: a segunda câmera reduz o erro na linha de visão. Inclui 0: não demonstrado. Limite: `g` normaliza pelo tamanho da mancha; reportar também o espalhamento em cm e a taxa de pega.
-5. **Segundo VLA.** Candidato a discutir: SmolVLA, por ser pequeno. Piloto primeiro: só segue se tiver pelo menos 100 de 144 fechamentos válidos em 0° e ±30°. **Trocar de modelo exige aprovação do Marcos.**
+5. **Segundo VLA: SmolVLA** (aprovado pelo Marcos em 25/12: "pode fazer tudo que achar necessario"; definido antes de qualquer dado dele).
+   - **Treino:** `lerobot/smolvla_base` (revisão 5e8d12a6), modelo inteiro treinável, pesos em fp32 com autocast bf16, só a câmera de cena, estado zerado, previsão de 10 ações e execução de 5. Mesmos dados, vistas (`varias`) e normalização do π0.5; semente 42. Passos e lote: o que couber em cerca de 12 h, fixados pela velocidade medida, sem olhar a direção do erro. Usa-se sempre o checkpoint final.
+   - **Porta de entrada:** lata e butter em 0° e ±30°. Só segue para os 10 objetos se os seis casos tiverem pelo menos 100 de 144 fechamentos válidos. Se falhar, é permitido um único novo treino, com mais passos; as duas tentativas são relatadas.
+   - **Medida e critério:** os mesmos dos experimentos 1 a 4. `g` na linha de visão exclui 0 para cima: o efeito existe em um segundo VLA. Inclui 0: não demonstrado. Reportar também `f`, giro comum no fechamento, pega e cada objeto.
 
 Análise de 1 a 4 em `src/experimentos.py`, escrita antes dos dados.
 
 Resultado negativo em qualquer um entra no paper.
+
+## O que um revisor atacaria (lista de parada, 25/12)
+
+Não dá para medir a chance de aceite. O trabalho para quando cada ponto estiver resolvido ou declarado como limite no texto:
+
+- [x] Repetiu em outro treino, com critério fixado antes (semente 43).
+- [x] A explicação prevê ângulos novos (experimento 1).
+- [ ] Não depende de treinar com várias vistas (experimento 2).
+- [ ] Origem da parte fixa testada com treino controlado (experimento 3).
+- [ ] Intervenção que deveria reduzir o efeito (experimento 4).
+- [ ] Segundo VLA (experimento 5).
+- [ ] Trabalhos próximos lidos e citados; busca repetida em 20/01.
+- [ ] Rascunho completo, compilado, anônimo, no limite de páginas; todo número conferido contra a saída dos scripts.
+- [ ] Texto final escrito pelo Marcos e declaração de uso de IA.
 
 ## Onde parar
 
