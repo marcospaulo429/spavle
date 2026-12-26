@@ -73,3 +73,13 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Leitura:** a segunda câmera reduz o erro na linha de visão, em forma e em cm. A parte fixa não diminui; em proporção, aumenta.
 - **Limites:** um só treino com duas câmeras. A segunda imagem traz informação de todo tipo, não só profundidade. Os desvios em cm são descritivos (`runs/analises/exp4_descritivo.py`); o critério usou só `g`.
 - **Olhada parcial (registro):** Visto em 26/12, 12h30, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: butter, milk, salad dressing, ketchup, bbq sauce. 2 cm acima do fechamento: `g` 0,14 com duas câmeras, contra 0,38 (s42) e 0,35 (s43) nos mesmos objetos; diferenças −0,23 e −0,21. Os intervalos deste parcial saem estreitos demais, porque o bootstrap sorteia 10 objetos entre só 5; não citar. Script e saída: `runs/analises/exp4_parcial.py` e `.txt`.
+
+## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
+
+Um subagente revisou o artigo sem ver o resto do projeto: nota 5 de 10, rejeição fraca enquanto faltarem os experimentos 5 e 6. Conferido com `src/revisor.py`; saídas em `runs/analises/revisor/`.
+
+- **Parte fixa: a crítica procede.** Ela fica a 9° (s42) e 0° (s43) da linha de visão da câmera original, que é o centro das vistas de treino: 0,23 [0,16; 0,31] e 0,25 [0,17; 0,32] ao longo dela. Não acompanha o alcance do robô (27 a 37° fora) nem a linha mão-objeto. Pode ser um hábito preso à vista de treino, e não à mesa. Os dados atuais não separam as duas coisas.
+- **±45°: a crítica procede.** Um giro único que também perde força com o ângulo prevê tão bem quanto duas partes: 0,17 contra 0,13 (s42) e 0,20 contra 0,22 (s43); as diferenças incluem 0. O experimento 1 rejeita o giro de força constante, na s42, mas não prova as duas partes.
+- **Seleção de episódios: não muda nada.** 89 a 98% válidos por vista em s42 e s43. Só com os válidos em todas as vistas, `g` vai de 0,34 para 0,36 e de 0,35 para 0,37; com duas câmeras fica em 0,13.
+- **Duas câmeras em cm²:** parte da câmera 0,88 e 0,83 para 0,27; parte fixa 0,68 e 0,60 para 0,70. A alta de `f` na medida normalizada é efeito da normalização.
+- **Não medido:** quanto o braço encobre o objeto em cada vista.
