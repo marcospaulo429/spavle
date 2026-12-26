@@ -37,7 +37,7 @@ Não dá para medir a chance de aceite. O trabalho para quando cada ponto estive
 - [x] A explicação prevê ângulos novos (experimento 1).
 - [x] Não depende de treinar com várias vistas (experimento 2), com ressalva: nesse modelo o eixo sai da linha de visão.
 - [x] Origem da parte fixa testada com treino controlado (experimento 3): não demonstrada; vai como limite.
-- [ ] Intervenção que deveria reduzir o efeito (experimento 4).
+- [x] Intervenção que deveria reduzir o efeito (experimento 4): reduziu, em um treino.
 - [ ] Segundo VLA (experimento 5).
 - [ ] Trabalhos próximos lidos e citados; busca repetida em 20/01.
 - [ ] Rascunho completo, compilado, anônimo, no limite de páginas; todo número conferido contra a saída dos scripts.

@@ -11,7 +11,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. We rotate only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects and compare the shape of the error cloud across views. The cloud is elongated, and it follows the camera only in part: about half a degree per degree of camera rotation, in two independently trained policies. A simple decomposition explains this. One component stays fixed on the table; the other is stretched along the camera's line of sight, as expected if a single camera leaves depth poorly resolved. Fitted on views up to $\pm30^\circ$, the decomposition predicts error shape at held-out $\pm45^\circ$ views better than a single rotating cloud. \pending{one sentence each on Experiments 4--5}
+Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. We rotate only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects and compare the shape of the error cloud across views. The cloud is elongated, and it follows the camera only in part: about half a degree per degree of camera rotation, in two independently trained policies. A simple decomposition explains this. One component stays fixed on the table; the other is stretched along the camera's line of sight, as expected if a single camera leaves depth poorly resolved. Fitted on views up to $\pm30^\circ$, the decomposition predicts error shape at held-out $\pm45^\circ$ views better than a single rotating cloud. Adding a second camera at $90^\circ$ and retraining cuts the camera component by more than half. \pending{one sentence on Experiment 5}
 \end{abstract}
 
 \section{Introduction}
@@ -21,7 +21,8 @@ Success rate, the standard measure in studies of VLA robustness to viewpoint \ci
 \begin{itemize}\itemsep0pt\vspace{-4pt}
 \item a measurement protocol for the \emph{shape} of reaching error, with matched object positions and starting poses across camera views;
 \item evidence, repeated in a second training run under a criterion fixed beforehand, that error direction follows the camera partially;
-\item a two-part description, one part fixed on the table and one along the line of sight, that predicts unseen camera angles.
+\item a two-part description, one part fixed on the table and one along the line of sight, that predicts unseen camera angles;
+\item an intervention, a second camera at $90^\circ$, that shrinks the line-of-sight part and leaves the table part in place.
 \end{itemize}
 
 \section{Related work}
@@ -76,12 +77,14 @@ B & 0.58 \ci{0.46}{0.74} & 0.35 \ci{0.28}{0.42} & 0.24 \ci{0.14}{0.33} & \textbf
 
 \textbf{The table part is not explained by the demonstrations alone.} We trained two more policies on 25 of the 50 demonstrations per object, selected so that the final hand offsets were either near-round or elongated as in the full set, with matched spread, mean error and duration. The table part was smaller with round demonstrations (0.13 vs.\ 0.22), but the difference includes zero ($-0.09$ \ci{-0.17}{0.02}) and shrinks at closure ($-0.04$ \ci{-0.14}{0.06}), so we do not claim that demonstrations cause it. Some of it remains even with round demonstrations (0.13 \ci{0.06}{0.20}). The camera part was the same in both ($g=0.39$ and $0.37$), which repeats the main effect in two further training runs.
 
-\pending{Exp. 4: second camera at $90^\circ$. Exp. 5: SmolVLA \citep{shukor2025smolvla}.}
+\textbf{A second camera shrinks the line-of-sight part.} If the camera part reflects poorly resolved depth, a view from the side should reduce it. We trained a policy with the same recipe and a second scene camera at $90^\circ$ to the first, which turns with it at test time. The camera part falls from 0.34 and 0.35 to 0.13 \ci{0.04}{0.20}; the paired differences are $-0.21$ \ci{-0.29}{-0.13} from A and $-0.23$ \ci{-0.30}{-0.16} from B, and are the same size at closure ($-0.24$ from both). The change is not only one of shape: the spread along the line of sight of the first camera drops from 1.33 and 1.28\,cm to 1.06\,cm, while the spread across it barely changes (0.74 and 0.69 to 0.67\,cm). The cloud now turns less with the cameras (common rotation 0.20 \ci{0.06}{0.34}), and grasping holds up better at $+30^\circ$ (78\% against 65\% and 64\%). The table part does not shrink; its share of the elongation grows ($+0.15$ from both).
+
+\pending{Exp. 5: SmolVLA \citep{shukor2025smolvla}.}
 
 \section{Discussion and limitations}
-The policy's errors are consistent with neither a purely table-centred nor a purely camera-centred sense of position. This is a statement about behaviour; we did not probe internal representations. Part of what looks like random imprecision in a single-camera VLA has a direction, and that direction can be moved by moving the camera. A practical reading is that camera placement chooses where a policy is least precise, so the line of sight should not coincide with the axis on which a grasp tolerates least error. We have not tested this recommendation.
+The policy's errors are consistent with neither a purely table-centred nor a purely camera-centred sense of position. This is a statement about behaviour; we did not probe internal representations. Part of what looks like random imprecision in a single-camera VLA has a direction, and that direction can be moved by moving the camera. A practical reading is that camera placement chooses where a policy is least precise, so the line of sight should not coincide with the axis on which a grasp tolerates least error. We have not tested this recommendation. Where a second camera is affordable, a side view removes much of the effect.
 
-The evidence has clear limits. It comes from one simulator and ten objects of similar scale, \pending{one or two model families}. An elongated cloud along the line of sight is what poor depth would produce, but we do not measure depth inside the model. OpenVLA \citep{kim2024openvla} rarely grasped once the camera moved, so it could not be tested, and a policy with a wrist camera showed no rotation in a one-object test ($-0.08$ \ci{-0.39}{0.35}).
+The evidence has clear limits. It comes from one simulator and ten objects of similar scale, \pending{one or two model families}. An elongated cloud along the line of sight is what poor depth would produce, and a side view reduces it, but we do not measure depth inside the model. The two-camera result comes from one training run, and the second image adds visual information of every kind, not only depth. OpenVLA \citep{kim2024openvla} rarely grasped once the camera moved, so it could not be tested, and a policy with a wrist camera showed no rotation in a one-object test ($-0.08$ \ci{-0.39}{0.35}).
 
 \section*{Reproducibility statement}
 Code, configurations, seeds, per-episode logs and the criteria written before each experiment will be released with the paper. All experiments ran on a single 24\,GB GPU.

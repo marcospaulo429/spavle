@@ -55,6 +55,21 @@ Dois treinos π0.5 (semente 42), 25 demos por objeto, casados em tamanho da manc
 
 Reproduzir: `src/experimentos.py 3 [--fechamento]`, `src/conferir_exp3.py`. Checkpoints: `runs/fase2/1_treino_{redonda,comprida}/params_15000`.
 
-## Experimento 4 (duas câmeras): PARCIAL, 5 de 10 objetos
+## Experimento 4: segunda câmera a 90° (26/12). Critério atingido
 
-Visto em 26/12, 12h30, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: butter, milk, salad dressing, ketchup, bbq sauce. 2 cm acima do fechamento: `g` 0,14 com duas câmeras, contra 0,38 (s42) e 0,35 (s43) nos mesmos objetos; diferenças −0,23 e −0,21. Os intervalos deste parcial saem estreitos demais, porque o bootstrap sorteia 10 objetos entre só 5; não citar. Script e saída: `runs/analises/exp4_parcial.py` e `.txt`.
+Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.200 execuções; todos os ângulos válidos. Comparação pareada com os dois modelos de uma câmera (`varias`).
+
+| 2 cm acima | s42 | s43 | duas câmeras | duas − s42 | duas − s43 |
+|---|---|---|---|---|---|
+| `g`, linha de visão | 0,34 | 0,35 | 0,13 [0,04; 0,20] | −0,21 [−0,29; −0,13] | −0,23 [−0,30; −0,16] |
+| `f` projetada | 0,24 | 0,24 | 0,39 [0,31; 0,47] | +0,15 [0,10; 0,21] | +0,15 [0,08; 0,25] |
+| giro comum | 0,58 | 0,58 | 0,20 [0,06; 0,34] | | |
+| desvio na linha de visão (cm) | 1,33 | 1,28 | 1,06 | −0,27 | −0,22 |
+| desvio de lado (cm) | 0,74 | 0,69 | 0,67 | −0,07 | −0,02 |
+| pega em 0° / −30° / +30° | 84/75/65% | 80/74/64% | 89/88/78% | | |
+
+- **No fechamento:** `g` 0,11 [0,02; 0,19], diferenças −0,24 e −0,24, as duas excluem 0. Giro comum 0,14 [−0,06; 0,30].
+- **Por objeto:** `g` cai nos 10 objetos, contra as duas sementes.
+- **Leitura:** a segunda câmera reduz o erro na linha de visão, em forma e em cm. A parte fixa não diminui; em proporção, aumenta.
+- **Limites:** um só treino com duas câmeras. A segunda imagem traz informação de todo tipo, não só profundidade. Os desvios em cm são descritivos (`runs/analises/exp4_descritivo.py`); o critério usou só `g`.
+- **Olhada parcial (registro):** Visto em 26/12, 12h30, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: butter, milk, salad dressing, ketchup, bbq sauce. 2 cm acima do fechamento: `g` 0,14 com duas câmeras, contra 0,38 (s42) e 0,35 (s43) nos mesmos objetos; diferenças −0,23 e −0,21. Os intervalos deste parcial saem estreitos demais, porque o bootstrap sorteia 10 objetos entre só 5; não citar. Script e saída: `runs/analises/exp4_parcial.py` e `.txt`.

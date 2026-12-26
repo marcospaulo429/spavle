@@ -20,6 +20,8 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Experimento 2 (uma vista): concluído (25/12).** Critério atingido: o efeito não depende de treinar com várias vistas. Mas a parte da câmera fica uns 24° fora da linha de visão, num modelo que quase não pega com a câmera girada.
 - **Experimento 3 (demos): concluído (25/12). Não demonstrado:** parte fixa menor sem direção nas demos, −0,09 [−0,17; 0,02], mas o intervalo inclui 0. A parte da câmera se repetiu nos dois treinos novos. Experimento 4 rodando.
 - **Experimento 5 (SmolVLA): aprovado em 25/12, na fila depois do 4** (`src/exp5_cadeia.sh`, critérios em `docs/proximos_experimentos.md`). Treino e servidor testados na CPU; memória e velocidade na GPU ainda não.
+- **Experimento 4 (duas câmeras): concluído (26/12). Critério atingido:** `g` cai de 0,34 e 0,35 para 0,13; as diferenças excluem 0 contra as duas sementes. A parte fixa não diminui. Um só treino. Ver `resultados/experimentos.md`.
+- **Experimento 5: treinando desde 26/12, ~15h.** Lote 32 (o de 64 não coube), 0,348 s por passo, 60.000 passos (teto do script), cerca de 6 h.
 - **Rascunho do artigo:** `artigo/main.tex`, compila; em vermelho o que depende dos experimentos 2 a 5. O texto final é do Marcos.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
