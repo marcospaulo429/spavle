@@ -23,7 +23,7 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Experimento 4 (duas câmeras): concluído (26/12). Critério atingido:** `g` cai de 0,34 e 0,35 para 0,13; as diferenças excluem 0 contra as duas sementes. A parte fixa não diminui. Um só treino. Ver `resultados/experimentos.md`.
 - **Experimento 5: treinando desde 26/12, ~15h.** Lote 32 (o de 64 não coube), 0,348 s por passo, 60.000 passos (teto do script), cerca de 6 h.
 - **Experimento 6 (segunda cena, sala de estar): aprovado em 26/12, na fila depois do 5** (`src/exp6_cadeia.sh`). Critérios em `docs/proximos_experimentos.md`; cena e demos conferidas na CPU.
-- **Rascunho do artigo:** `artigo/main.tex`, compila; em vermelho o que depende dos experimentos 2 a 5. O texto final é do Marcos.
+- **Rascunho do artigo:** `paper/main.tex`, compila; em vermelho o que depende dos experimentos 5 e 6. O texto final é do Marcos.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
 - **Ordem (confirmada pelo Marcos):** Fase 1 enxuta (passos 1 a 4), depois Fase 2, seja qual for o sinal da Fase 1; a 1B fica para o fim, com o tempo que sobrar.

@@ -22,4 +22,4 @@ ax.plot(d, np.mean(P2, 0), color=AZ, lw=1.6); ax.axhline(np.mean(P1), color=CI, 
 for o, m in zip(O_, "os"): c = [LA if abs(x) == 45 else AZ for x in A7]; ax.scatter(A7, o, marker=m, c=c, s=20, ec="w", lw=.6, zorder=3)
 ax.text(-1, .535, "table + camera\nfit", color=TX, ha="center", va="top", fontsize=7); ax.text(48, np.mean(P1)+.01, "single rotation", color=TX, fontsize=7, ha="right"); ax.text(0, .345, "orange: held out", color=TX, ha="center", fontsize=7)
 ax.set(xlabel="Camera rotation (degrees)", ylim=(.3, .75), xticks=[-45, -30, -15, 0, 15, 30, 45]); ax.set_title("(b) Elongation strength", fontsize=8, loc="left"); [ax.spines[k].set_visible(False) for k in ("top", "right")]; ax.tick_params(length=2)
-fig.savefig("artigo/figuras/fig1.pdf"); fig.savefig("artigo/figuras/fig1.png", dpi=220)
+fig.savefig("paper/figuras/fig1.pdf"); fig.savefig("paper/figuras/fig1.png", dpi=220)
