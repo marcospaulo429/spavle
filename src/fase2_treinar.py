@@ -1,11 +1,11 @@
-"""uso: python src/fase2_treinar.py <uma|varias|redonda|comprida|duas|sala> <passos> <lote> [--teste] [--semente N]"""
+"""uso: python src/fase2_treinar.py <uma|varias|redonda|comprida|duas|sala|centro30> <passos> <lote> [--teste] [--semente N]"""
 import os, sys, time, json
 os.environ.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.95"); sys.path.insert(0, "third_party/openpi/scripts")
 import numpy as np, jax, jax.numpy as jnp, functools, threading, queue
 from fase2_modelo import *
 import train as T, openpi.training.sharding as sh, orbax.checkpoint as ocp, flax.nnx as nnx
 modo, passos, lote = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); teste = "--teste" in sys.argv; SEM = int(sys.argv[sys.argv.index("--semente")+1]) if "--semente" in sys.argv else 42
-D = DADOS; NT = 5 if modo == "sala" else 10; assert (modo == "sala") == (D.name == "sala"); Z = [np.load(D/f"{i}.npz") for i in range(NT)]; I = [np.load(D/f"{i}_img.npy", mmap_mode="r") for i in range(NT)]      # sala = receita do varias
+D = DADOS; NT = 5 if modo == "sala" else 10; assert D.name == (modo if modo in ("sala", "centro30") else "fase2"); Z = [np.load(D/f"{i}.npz") for i in range(NT)]; I = [np.load(D/f"{i}_img.npy", mmap_mode="r") for i in range(NT)]      # sala e centro30 = receita do varias
 J = [json.loads((D/f"{i}.json").read_text()) for i in range(NT)]
 if not (D/"norma.json").exists():
     a = np.concatenate([z["acao"] for z in Z]); (D/"norma.json").write_text(json.dumps(dict(q01=np.quantile(a, .01, 0).tolist(), q99=np.quantile(a, .99, 0).tolist())))

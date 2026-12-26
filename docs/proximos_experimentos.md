@@ -34,6 +34,15 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
    - **Limites já conhecidos:** um só treino; o simulador e o robô são os mesmos; com 5 objetos o bootstrap tende a dar intervalos estreitos demais; em 0° o milk encobre parte da lata, como nas demos originais.
    - **Conferido antes, só na CPU:** 15 de 15 pegas roteirizadas, demos renderizadas iguais às originais. O tomato sauce usa o estado inicial 1, porque no 0 o suco nasce tombado.
 
+7. **Vistas de treino centradas em +30°** (aprovado pelo Marcos em 26/12; escrito antes de qualquer dado do modelo).
+   - **Pergunta:** a parte fixa `f` aponta para a câmera original porque foi com ela que o modelo treinou, ou por algo do mundo (cena, robô, demos)?
+   - **Treino:** a receita do `varias` (semente 42, 15.000 passos, lote 32) com todas as vistas giradas +30°: 20% em +30° e 80% entre −15° e +75°. Mesmas demos e mesmos sorteios (`src/centro_dados.py`). Teste em 0°, 15°, 30°, 45° e 60°, ou seja, os mesmos ±30° em torno do centro.
+   - **Medida:** giro do eixo de `f`, 2 cm acima do fechamento, contra A (s42) e contra B (s43), pareado. 0° = presa ao mundo; 30° = presa à vista de treino.
+   - **Critério, com margem de 10°:** intervalo de 95% todo acima de 10° e não todo abaixo de 20°: presa à vista de treino. Todo abaixo de 20° e não todo acima de 10°: presa ao mundo. Entre 10° e 20°: entre os dois. Outro caso, ou intervalo que saia de −20° a 50°: inconclusivo. As duas comparações precisam concordar.
+   - **Por que a margem:** a primeira versão do critério só exigia excluir 0. Antes de rodar, vi que A e B, com o mesmo centro, já diferem −8,7° [−15,8; −3,0], porque o bootstrap não inclui a variação entre treinos. Com a margem, sete comparações entre treinos de mesmo centro dão seis "presa ao mundo", uma inconclusiva e nenhum falso positivo (não são independentes). Ver `src/exp7.py --precisao`.
+   - Reportar sempre: `g`, `g` de lado, pega, medida no fechamento e cada objeto.
+   - **Limites já conhecidos:** um só treino. Em vistas perto de 75° a cesta e o braço podem encobrir parte da cena. O resultado diz se `f` segue o centro das vistas, não por quê.
+
 Análise de 1 a 4 em `src/experimentos.py`, escrita antes dos dados.
 
 Resultado negativo em qualquer um entra no paper.
@@ -49,6 +58,7 @@ Não dá para medir a chance de aceite. O trabalho para quando cada ponto estive
 - [x] Intervenção que deveria reduzir o efeito (experimento 4): reduziu, em um treino.
 - [ ] Segundo VLA (experimento 5).
 - [ ] Segunda cena (experimento 6, na fila depois do 5).
+- [ ] Origem da parte fixa: vista de treino ou mundo (experimento 7, na fila depois do 6).
 - [ ] Trabalhos próximos lidos e citados; busca repetida em 20/01.
 - [ ] Rascunho completo, compilado, anônimo, no limite de páginas; todo número conferido contra a saída dos scripts.
 - [ ] Texto final escrito pelo Marcos e declaração de uso de IA.
