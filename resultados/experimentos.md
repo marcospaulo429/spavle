@@ -34,3 +34,23 @@ Reproduzir: `src/experimentos.py 1 [--fechamento]`. Brutos em `runs/exp1_45/`; c
 - **Contexto:** fora da vista de treino ele quase não pega (57% em 0°; 7%, 7%, 17% e 0% em −30°, −15°, +15° e +30°) e erra por 3 a 10 cm em média. O erro com a câmera girada mistura imprecisão com não reconhecer a vista.
 - **Ausentes:** lata, milk e bbq sauce em +30° têm menos de 100 fechamentos válidos (88, 90 e 70) e ficam fora. Ketchup e milk têm só 28 a 75 amostras em −15° e −30° na medida principal, porque muitas vezes o objeto já se moveu.
 - **Exploratório (`src/conferir_exp2.py`):** exigir 50, 72 ou 100 amostras não muda `g` (0,32 a 0,33 na linha, 0,36 de lado). Só até ±15°, `g` é 0,42 [0,20; 0,62] na linha e 0,15 [−0,04; 0,30] de lado: o desvio vem sobretudo dos ângulos mais distantes do treino.
+
+## 3. Demonstrações sem direção x com direção (concluído em 25/12; 14.400 execuções, todas presentes e todos os ângulos válidos)
+
+Dois treinos π0.5 (semente 42), 25 demos por objeto, casados em tamanho da mancha, erro médio e duração.
+
+| Medida | `redonda` (sem direção) | `comprida` (com direção) | Diferença |
+|---|---|---|---|
+| **Parte fixa `f`, 2 cm acima (principal)** | 0,13 [0,06; 0,20] | 0,22 [0,12; 0,29] | **−0,09 [−0,17; 0,02]** |
+| Parte da câmera `g`, 2 cm acima | 0,39 [0,29; 0,49] | 0,37 [0,30; 0,43] | 0,02 [−0,08; 0,11] |
+| `f`, fechamento | 0,24 [0,13; 0,33] | 0,27 [0,17; 0,36] | −0,04 [−0,14; 0,06] |
+| `g`, fechamento | 0,33 [0,24; 0,41] | 0,33 [0,25; 0,40] | −0,00 [−0,08; 0,08] |
+
+- **Pelo critério, não demonstrado:** o intervalo da diferença em `f` inclui 0. A tendência vai no sentido previsto, mas não sustenta que a parte fixa vem das demos.
+- `g` não mudou de forma detectável, como previsto. É mais uma repetição da parte da câmera, em dois treinos novos.
+- Mesmo sem direção nas demos, sobra uma parte fixa que exclui 0. Ela não vem só da forma da mancha das demos.
+- Por objeto (descritivo): `f` cai pelo menos 0,09 em butter, ketchup, chocolate pudding, bbq sauce e orange juice; quase não muda ou sobe nos outros cinco.
+- Limites: os conjuntos têm 13 a 18 demos em comum, a lata e o tomato sauce não ficaram totalmente redondos, e há um treino por grupo.
+- Resultados parciais foram vistos antes do fim (um modelo inteiro e 4 objetos do outro), a pedido. O critério, a medida e o número de execuções não mudaram.
+
+Reproduzir: `src/experimentos.py 3 [--fechamento]`, `src/conferir_exp3.py`. Checkpoints: `runs/fase2/1_treino_{redonda,comprida}/params_15000`.
