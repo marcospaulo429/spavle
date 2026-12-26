@@ -25,6 +25,15 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
    - **Porta de entrada:** lata e butter em 0° e ±30°. Só segue para os 10 objetos se os seis casos tiverem pelo menos 100 de 144 fechamentos válidos. Se falhar, é permitido um único novo treino, com mais passos; as duas tentativas são relatadas.
    - **Medida e critério:** os mesmos dos experimentos 1 a 4. `g` na linha de visão exclui 0 para cima: o efeito existe em um segundo VLA. Inclui 0: não demonstrado. Reportar também `f`, giro comum no fechamento, pega e cada objeto.
 
+6. **Segunda cena: sala de estar** (aprovado pelo Marcos em 26/12; escrito antes de qualquer dado do modelo).
+   - **Cena:** LIBERO-90, `LIVING_ROOM_SCENE2`, com cinco objetos já usados (alphabet soup, butter, milk, orange juice, tomato sauce) e a mesma tarefa da cesta. Mudam a mesa (0,41 m de altura), o fundo, a posição dos objetos, a base do robô e a câmera (0,6 m do centro da mesa, em vez de 0,9 m). O giro da câmera, a grade de ±2,5 cm e as 16 poses são iguais.
+   - **Treino:** a receita do `varias` a partir do `pi05_base` (15.000 passos, lote 32, semente 42), só com as 250 demos da sala. Usa-se o checkpoint final.
+   - **Critério:** `g` na linha de visão, 2 cm acima do fechamento, com intervalo de 95% acima de 0 **e** `g` > 0 em pelo menos 4 dos 5 objetos: o efeito aparece em outra cena. Outro caso: não demonstrado. Nos mesmos 5 objetos da cena original, `g` é 0,36 [0,24; 0,45] e 0,40 [0,30; 0,49], então 5 objetos bastam para um efeito desse tamanho.
+   - **Secundário:** a parte fixa `f` muda? Diferença pareada de cada componente de `f` contra as duas sementes, com intervalo de 97,5% por serem dois componentes. Só conta como mudança se um mesmo componente excluir 0 nas duas. Se mudar, depende da montagem (cena, lugar do objeto, robô ou demos), sem dizer qual. Se não mudar, não prova que seja igual.
+   - Reportar sempre: giro comum no fechamento, `g` de lado, pega, desvio em cm e cada objeto. Análise em `src/exp6.py`.
+   - **Limites já conhecidos:** um só treino; o simulador e o robô são os mesmos; com 5 objetos o bootstrap tende a dar intervalos estreitos demais; em 0° o milk encobre parte da lata, como nas demos originais.
+   - **Conferido antes, só na CPU:** 15 de 15 pegas roteirizadas, demos renderizadas iguais às originais. O tomato sauce usa o estado inicial 1, porque no 0 o suco nasce tombado.
+
 Análise de 1 a 4 em `src/experimentos.py`, escrita antes dos dados.
 
 Resultado negativo em qualquer um entra no paper.
@@ -39,6 +48,7 @@ Não dá para medir a chance de aceite. O trabalho para quando cada ponto estive
 - [x] Origem da parte fixa testada com treino controlado (experimento 3): não demonstrada; vai como limite.
 - [x] Intervenção que deveria reduzir o efeito (experimento 4): reduziu, em um treino.
 - [ ] Segundo VLA (experimento 5).
+- [ ] Segunda cena (experimento 6, na fila depois do 5).
 - [ ] Trabalhos próximos lidos e citados; busca repetida em 20/01.
 - [ ] Rascunho completo, compilado, anônimo, no limite de páginas; todo número conferido contra a saída dos scripts.
 - [ ] Texto final escrito pelo Marcos e declaração de uso de IA.

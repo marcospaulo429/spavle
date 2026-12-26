@@ -1,6 +1,6 @@
 """pi0.5 so com a camera de cena (sem punho) e LoRA, sobre o openpi."""
 import json, os, pathlib, numpy as np
-RAIZ = pathlib.Path(__file__).resolve().parents[1]
+RAIZ = pathlib.Path(__file__).resolve().parents[1]; DADOS = RAIZ/os.environ.get("DADOS", "dados/fase2")      # experimento 6: DADOS=dados/sala
 from openpi.models import model as M, pi0_config, tokenizer
 import openpi.training.config as C, openpi.training.optimizer as O, openpi.training.weight_loaders as W
 CAM = "base_0_rgb"; CAMS = (CAM, "cena2_0_rgb") if os.environ.get("DUAS_CAMERAS") else (CAM,)      # experimento 4: segunda camera de cena
@@ -16,4 +16,4 @@ def tokens(instr, n=NTOK):
     global _tok
     _tok = _tok or tokenizer.PaligemmaTokenizer(n); return _tok.tokenize(instr)
 def norma():
-    j = json.loads((RAIZ/"dados/fase2/norma.json").read_text()); return np.array(j["q01"], np.float32), np.array(j["q99"], np.float32)
+    j = json.loads((DADOS/"norma.json").read_text()); return np.array(j["q01"], np.float32), np.array(j["q99"], np.float32)
