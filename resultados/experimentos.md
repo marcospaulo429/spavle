@@ -54,3 +54,7 @@ Dois treinos π0.5 (semente 42), 25 demos por objeto, casados em tamanho da manc
 - Resultados parciais foram vistos antes do fim (um modelo inteiro e 4 objetos do outro), a pedido. O critério, a medida e o número de execuções não mudaram.
 
 Reproduzir: `src/experimentos.py 3 [--fechamento]`, `src/conferir_exp3.py`. Checkpoints: `runs/fase2/1_treino_{redonda,comprida}/params_15000`.
+
+## Experimento 4 (duas câmeras): PARCIAL, 5 de 10 objetos
+
+Visto em 26/12, 12h30, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: butter, milk, salad dressing, ketchup, bbq sauce. 2 cm acima do fechamento: `g` 0,14 com duas câmeras, contra 0,38 (s42) e 0,35 (s43) nos mesmos objetos; diferenças −0,23 e −0,21. Os intervalos deste parcial saem estreitos demais, porque o bootstrap sorteia 10 objetos entre só 5; não citar. Script e saída: `runs/analises/exp4_parcial.py` e `.txt`.
