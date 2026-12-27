@@ -57,7 +57,7 @@ Não dá para medir a chance de aceite. O trabalho para quando cada ponto estive
 - [x] Origem da parte fixa testada com treino controlado (experimento 3): não demonstrada; vai como limite.
 - [x] Intervenção que deveria reduzir o efeito (experimento 4): reduziu, em um treino.
 - [x] Segundo VLA (experimento 5): o efeito se repete no SmolVLA, em um treino.
-- [ ] Segunda cena (experimento 6, na fila depois do 5).
+- [x] Segunda cena (experimento 6): critério atingido por pouco, com metade da força; no fechamento, não demonstrado.
 - [ ] Origem da parte fixa: vista de treino ou mundo (experimento 7, na fila depois do 6).
 - [ ] Trabalhos próximos lidos e citados; busca repetida em 20/01.
 - [ ] Rascunho completo, compilado, anônimo, no limite de páginas; todo número conferido contra a saída dos scripts.

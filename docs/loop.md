@@ -19,7 +19,7 @@ Ao parar por 2, 3 ou 4, dizer que a meta não foi atingida e por quê.
 5. Sem experimento novo: se houve correção relevante, nova volta de revisão; senão, parar.
 
 ## Fila
-- Experimento 6 (sala de estar): terminando.
+- Experimento 6 (sala de estar): concluído em 27/12; critério atingido por pouco, ausente no fechamento.
 - Experimento 7 (vistas em +30°): já estava aprovado; roda em seguida.
 - **Nenhum outro experimento entra antes da volta 1**, que começa quando o 7 estiver no rascunho.
 

@@ -97,9 +97,27 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Limites:** um só treino; mesmos dados, vistas e simulador do π0.5. Em orange juice a +15°, 94 episódios têm a medida 2 cm acima (o mínimo de 100 vale para fechamentos, 142).
 - Saídas: `runs/analises/exp5/`.
 
-## Experimento 6: sala de estar (em andamento)
+## Experimento 6: sala de estar (concluído em 27/12, 12h49; 3.600 execuções, todas presentes e todos os ângulos válidos). Critério atingido, efeito mais fraco e ausente no fechamento
 - **Treino:** 15.000 passos, lote 32, semente 42, `runs/fase2/1_treino_sala/params_15000`.
 - **Olhada parcial (registro):** Vista em 27/12, 12h29, a pedido do Marcos, com 4 dos 5 objetos (falta tomato sauce). Critério e análise não mudam. 2 cm acima: `g` 0,15 [0,03; 0,29], positivo nos quatro (butter só 0,03); nos mesmos objetos da cena original, 0,36 e 0,40. **No fechamento o efeito não aparece:** `g` −0,01 [−0,21; 0,16], com milk −0,30; giro comum −0,06 [−0,40; 0,16]. Não citar. Saídas: `runs/analises/exp6/parcial*.txt`.
+
+| Medida (5 objetos) | Sala | Original s42 | Original s43 |
+|---|---|---|---|
+| `g` na linha de visão, 2 cm acima (principal) | **0,17 [0,04; 0,29]** | 0,36 [0,24; 0,45] | 0,40 [0,30; 0,49] |
+| `g` de lado | 0,01 [−0,10; 0,13] | −0,02 | −0,04 |
+| Giro comum, 2 cm acima | 0,26 [−0,06; 0,60] | 0,60 | 0,70 |
+| `g` no fechamento | **0,07 [−0,14; 0,26]** | 0,36 | 0,36 |
+| Giro comum no fechamento | 0,06 [−0,26; 0,30] | 0,54 | 0,50 |
+| Desvio na linha / de lado (cm) | 1,04 / 0,67 | 1,34 / 0,75 | 1,23 / 0,68 |
+| Erro médio (cm) | 3,9 | 2,3 | 2,1 |
+
+- **Critério:** `g` exclui 0 e é positivo em 5 de 5: atingido. Leitura honesta: o efeito aparece em outra cena com cerca de metade da força, antes do contato, e não é demonstrado no fechamento.
+- **Por objeto** (IC em posições e poses): sopa 0,17 [−0,01; 0,36], butter 0,03 [−0,07; 0,13], milk 0,11 [−0,09; 0,31], orange juice 0,29 [0,13; 0,48], tomato sauce 0,12 [−0,10; 0,31]. Só orange juice exclui 0 sozinho.
+- **Diferença para a cena original:** −0,19 [−0,35; 0,00] (s42) e −0,23 [−0,39; −0,04] (s43); no fechamento, −0,29 nas duas, excluindo 0.
+- **Secundário (`f` muda?):** não demonstrado; nenhum componente exclui 0 (97,5%).
+- **Pega** (0/−30/−15/15/30): 0,69/0,71/0,70/0,69/0,58.
+- **Limites:** um treino; 5 objetos, com intervalos provavelmente estreitos demais; mesa, fundo, câmera e posições mudaram juntos, então a causa da queda não é conhecida. Milk a +30° tem 99 medidas.
+- Saídas: `runs/analises/exp6/`.
 
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 
