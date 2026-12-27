@@ -24,9 +24,19 @@ O Marcos autoriza usar subagentes neste repositório, sem perguntar, quando isso
 ## Regras do experimento
 1. Não mude critérios de decisão depois de ver os dados. Se um parecer errado, avise antes de rodar.
 2. Guarde todos os resultados, inclusive negativos e falhas. Dado que faltou fica marcado como ausente, com o motivo.
-3. Pergunte ao Marcos antes de treinar, apagar resultados, publicar (inclui `git push`) ou trocar de modelo.
+3. Pergunte ao Marcos antes de treinar, apagar resultados, publicar (inclui `git push`) ou trocar de modelo. Exceção: os treinos permitidos no loop autônomo, abaixo.
 4. Toda execução registra modelo, checkpoint, commit, configuração e semente.
 5. Ao fim de cada passo, atualize "Estado atual" em `docs/plano.md`.
+
+## Loop autônomo do artigo (aprovado em 27/12/2026, até 15/01/2027)
+Rodar, revisar e melhorar o artigo até a condição de parada em `docs/loop.md`. A conversa principal lê esse arquivo ao começar e ao retomar, e o atualiza a cada volta. Subagentes revisores não o abrem.
+- **Revisão:** sempre pela skill `revisor`, com três revisores novos e a mediana das notas.
+- **Experimento novo:** só depois da revisão e de reler o artigo com as críticas, conferindo-as nos dados. Nunca antes, e no máximo um por volta.
+- **Pode sem perguntar:** até 6 treinos novos com π0.5 ou SmolVLA, testes, análises, edição do rascunho e commit local.
+- **Pergunte antes:** push, envio, apagar resultados, gastar dinheiro, outro modelo, mudar a tese ou o título.
+- Uma semente nova entra junto com a antiga; não a substitui. Relate todas as notas e todos os resultados, não só os melhores.
+- Não esconda limites nem exagere conclusões para subir a nota.
+- O rascunho é apoio: a versão final é escrita pelo Marcos.
 
 ## Onde fica cada coisa
 - Resultados, vídeos e logs: `runs/<fase>/<passo>/`, fora do git. Nada importante em `/tmp`.

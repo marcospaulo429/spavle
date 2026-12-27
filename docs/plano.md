@@ -26,6 +26,7 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Experimento 7 (vistas de treino em +30°): aprovado em 26/12, na fila depois do 6** (`src/exp7_cadeia.sh`). Testa se a parte fixa segue a vista de treino. Critério em `docs/proximos_experimentos.md`.
 - **Revisão simulada (26/12): 5 de 10.** Conferida em `resultados/experimentos.md`. A parte fixa está alinhada com a câmera original do treino, e ±45° não separa duas partes de um giro que perde força. Rascunho corrigido.
 - **Segunda revisão simulada (27/12, com o SmolVLA): 6 de 10, aceite fraco.** Rascunho corrigido; ver `resultados/experimentos.md`.
+- **Loop autônomo: aprovado em 27/12.** Regras no `CLAUDE.md`, estado em `docs/loop.md`. A volta 1 começa depois do experimento 7; nenhum experimento novo antes dela.
 - **Rascunho do artigo:** `paper/main.tex`, compila; organizado pela tese e por três RQs desde 26/12 (a câmera guia o erro? que estrutura explica? o que muda cada parte?); em vermelho o que depende dos experimentos 5 e 6. O texto final é do Marcos.
 - **Autorização (22/12/2026):** o Marcos liberou as Fases 1, 1B e 2 de forma autônoma, incluindo o treino nesta máquina. As decisões abaixo seguem os critérios escritos, sem parada em 29/12. Continuam exigindo consulta: publicar (inclui push), apagar resultados e gastar dinheiro.
 
