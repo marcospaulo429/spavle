@@ -74,11 +74,28 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Limites:** um só treino com duas câmeras. A segunda imagem traz informação de todo tipo, não só profundidade. Os desvios em cm são descritivos (`runs/analises/exp4_descritivo.py`); o critério usou só `g`.
 - **Olhada parcial (registro):** Visto em 26/12, 12h30, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: butter, milk, salad dressing, ketchup, bbq sauce. 2 cm acima do fechamento: `g` 0,14 com duas câmeras, contra 0,38 (s42) e 0,35 (s43) nos mesmos objetos; diferenças −0,23 e −0,21. Os intervalos deste parcial saem estreitos demais, porque o bootstrap sorteia 10 objetos entre só 5; não citar. Script e saída: `runs/analises/exp4_parcial.py` e `.txt`.
 
-## Experimento 5: SmolVLA (em andamento)
+## Experimento 5: SmolVLA (concluído em 27/12, 3h59; 7.200 execuções, todas presentes e todos os ângulos válidos). Critério atingido
 - **Treino:** 60.000 passos, lote 32, semente 42, `runs/exp5_smolvla/treino_s42_60000/passo_60000.safetensors`.
 - **Porta de entrada: passou.** Válidas de 144 em 0/+30/−30: alphabet soup 126/119/137, butter 144/144/144 (mínimo 100). Pegou: 90/71/88 e 101/93/95.
 - **Olhada parcial (registro):** Vista em 26/12, 22h29, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: milk (5 ângulos), alphabet soup e butter (só 0 e ±30). 2 cm acima: `g` 0,45 [0,36; 0,52], positivo nos três; nos mesmos objetos e ângulos, 0,39 (s42) e 0,43 (s43). No fechamento: 0,37 [0,26; 0,48]. Com 3 objetos, o intervalo quase não mede a variação entre objetos; não citar. Script e saída: `runs/analises/exp5_parcial.py` e `.txt`.
 - **Segunda olhada parcial (registro):** À meia-noite de 26 para 27/12, a pedido do Marcos. Mais salad dressing e ketchup (5 ângulos, todos válidos); 5 objetos. 2 cm acima: `g` 0,39 [0,23; 0,53], positivo nos cinco (salad dressing é o menor, 0,20 [0,05; 0,37]); mesmos objetos e ângulos, 0,36 (s42) e 0,36 (s43). No fechamento: 0,39 [0,19; 0,60]; salad dressing 0,21 [0,00; 0,39]. Não citar. `runs/analises/exp5_parcial2.py` e `.txt`.
+
+| Medida | SmolVLA | s42 | s43 |
+|---|---|---|---|
+| `g` na linha de visão, 2 cm acima (principal) | **0,36 [0,27; 0,44]** | 0,34 [0,27; 0,40] | 0,35 [0,28; 0,42] |
+| `g` de lado | −0,01 [−0,08; 0,07] | 0,00 | −0,04 |
+| `f` projetada | 0,24 [0,13; 0,34] | 0,24 | 0,24 |
+| Giro comum, 2 cm acima | 0,62 [0,44; 0,74] | 0,58 | 0,58 |
+| `g` no fechamento | 0,32 [0,21; 0,45] | 0,35 | 0,35 |
+| `f` projetada no fechamento | 0,13 [0,00; 0,25] | 0,24 | 0,27 |
+| Giro comum no fechamento | 0,64 [0,38; 0,88] | 0,60 | 0,52 |
+
+- **Critério:** `g` exclui 0 para cima. O efeito existe em um segundo VLA.
+- **Por objeto, 2 cm acima:** positivo nos dez; exclui 0 em nove. Exceção: tomato sauce, 0,12 [−0,03; 0,22]. No fechamento, também positivo nos dez, mas inclui 0 em salad dressing, bbq sauce e orange juice.
+- **No fechamento a parte fixa é menor** que no π0.5 (−0,12 [−0,22; −0,02] e −0,15 [−0,27; −0,01]); 2 cm acima é igual.
+- **Pega** (0/−30/−15/15/30): 0,61/0,62/0,63/0,58/0,53. Desvio na linha de visão e de lado: 1,16 e 0,61 cm.
+- **Limites:** um só treino; mesmos dados, vistas e simulador do π0.5. Em orange juice a +15°, 94 episódios têm a medida 2 cm acima (o mínimo de 100 vale para fechamentos, 142).
+- Saídas: `runs/analises/exp5/`.
 
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 

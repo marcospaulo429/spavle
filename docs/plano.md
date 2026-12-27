@@ -21,7 +21,7 @@ Aprovado pelo Marcos em 22/12/2026. Substitui a ordem dos passos de `referencia/
 - **Experimento 3 (demos): concluído (25/12). Não demonstrado:** parte fixa menor sem direção nas demos, −0,09 [−0,17; 0,02], mas o intervalo inclui 0. A parte da câmera se repetiu nos dois treinos novos. Experimento 4 rodando.
 - **Experimento 5 (SmolVLA): aprovado em 25/12, na fila depois do 4** (`src/exp5_cadeia.sh`, critérios em `docs/proximos_experimentos.md`). Treino e servidor testados na CPU; memória e velocidade na GPU ainda não.
 - **Experimento 4 (duas câmeras): concluído (26/12). Critério atingido:** `g` cai de 0,34 e 0,35 para 0,13; as diferenças excluem 0 contra as duas sementes. A parte fixa não diminui. Um só treino. Ver `resultados/experimentos.md`.
-- **Experimento 5: treinando desde 26/12, ~15h.** Lote 32 (o de 64 não coube), 0,348 s por passo, 60.000 passos (teto do script), cerca de 6 h.
+- **Experimento 5 (SmolVLA): concluído (27/12). Critério atingido:** `g` 0,36 [0,27; 0,44], igual ao π0.5 (0,34 e 0,35); positivo nos dez objetos. Um só treino. Ver `resultados/experimentos.md`. Experimento 6 rodando.
 - **Experimento 6 (segunda cena, sala de estar): aprovado em 26/12, na fila depois do 5** (`src/exp6_cadeia.sh`). Critérios em `docs/proximos_experimentos.md`; cena e demos conferidas na CPU.
 - **Experimento 7 (vistas de treino em +30°): aprovado em 26/12, na fila depois do 6** (`src/exp7_cadeia.sh`). Testa se a parte fixa segue a vista de treino. Critério em `docs/proximos_experimentos.md`.
 - **Revisão simulada (26/12): 5 de 10.** Conferida em `resultados/experimentos.md`. A parte fixa está alinhada com a câmera original do treino, e ±45° não separa duas partes de um giro que perde força. Rascunho corrigido.

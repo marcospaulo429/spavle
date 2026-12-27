@@ -56,7 +56,7 @@ Não dá para medir a chance de aceite. O trabalho para quando cada ponto estive
 - [x] Não depende de treinar com várias vistas (experimento 2), com ressalva: nesse modelo o eixo sai da linha de visão.
 - [x] Origem da parte fixa testada com treino controlado (experimento 3): não demonstrada; vai como limite.
 - [x] Intervenção que deveria reduzir o efeito (experimento 4): reduziu, em um treino.
-- [ ] Segundo VLA (experimento 5).
+- [x] Segundo VLA (experimento 5): o efeito se repete no SmolVLA, em um treino.
 - [ ] Segunda cena (experimento 6, na fila depois do 5).
 - [ ] Origem da parte fixa: vista de treino ou mundo (experimento 7, na fila depois do 6).
 - [ ] Trabalhos próximos lidos e citados; busca repetida em 20/01.

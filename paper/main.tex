@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. Rotating only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects, we find that the elongated cloud of errors follows the camera in part: about half a degree per degree, in two independently trained policies. Two components account for this. One is stretched along the camera's line of sight and moves with it. The other stays fixed on the table when the camera moves, close to the line of sight of the original training view. Fitted on views up to $\pm30^\circ$, this description has lower error at held-out $\pm45^\circ$ views than a cloud that rotates with constant shape, clearly in one policy and inconclusively in the other. We then change one factor at a time. A second camera at $90^\circ$ cuts the camera component by more than half. Training on a single view does not remove it, and we could not show that the demonstrations cause the fixed component. \pending{one sentence on SmolVLA and the second scene}
+Vision-language-action (VLA) policies are usually scored by success rate, which says that a grasp missed but not where. We measure the error itself, the offset between hand and object, and ask what sets its direction. Rotating only the camera of a $\pi_{0.5}$ policy around ten LIBERO objects, we find that the elongated cloud of errors follows the camera in part: about half a degree per degree, in two independently trained policies. Two components account for this. One is stretched along the camera's line of sight and moves with it. The other stays fixed on the table when the camera moves, close to the line of sight of the original training view. Fitted on views up to $\pm30^\circ$, this description has lower error at held-out $\pm45^\circ$ views than a cloud that rotates with constant shape, clearly in one policy and inconclusively in the other. We then change one factor at a time. A second camera at $90^\circ$ cuts the camera component by more than half. Training on a single view does not remove it, and we could not show that the demonstrations cause the fixed component. The camera component also appears, with similar strength, in a second VLA, SmolVLA. \pending{second scene}
 \end{abstract}
 
 \section{Introduction}
@@ -54,9 +54,7 @@ The length of $t$ is the strength of the elongation (0 is round) and half its an
 
 \section{Results}
 \subsection{RQ1: Does the direction of the error follow the camera?}
-\textbf{Yes, in part.} The common rotation at closure is 0.59 \ci{0.42}{0.74} for policy A and 0.52 \ci{0.33}{0.65} for policy B. Both intervals exclude 0 and 1, which meets the criterion fixed for B. Shuffling camera labels gives values around 0 (95\% within $-0.17$ and $0.18$). The pattern is already there before contact: two centimetres above closure the common rotation is 0.58 in both policies. It is not uniform. In B, six objects rotate partially, two fully, one is inconclusive, and tomato sauce turns the opposite way ($-1.23$ \ci{-2.06}{-0.55}), where its cloud is nearly round in two views.
-
-\textbf{No clear effect of the hand's starting point.} In one object and policy A, shifting the start by $\pm10$\,cm did not detectably turn the cloud towards the hand--object line, but the interval is wide (slope 0.11 \ci{-0.25}{0.64}).
+\textbf{Yes, in part.} The common rotation at closure is 0.59 \ci{0.42}{0.74} for policy A and 0.52 \ci{0.33}{0.65} for policy B. Both intervals exclude 0 and 1, which meets the criterion fixed for B. Shuffling camera labels gives values around 0 (95\% within $-0.17$ and $0.18$). The pattern is already there before contact: two centimetres above closure the common rotation is 0.58 in both policies. It is not uniform. In B, six objects rotate partially, two fully, one is inconclusive, and tomato sauce turns the opposite way ($-1.23$ \ci{-2.06}{-0.55}), where its cloud is nearly round in two views. Shifting the hand's starting point had no clear effect (Appendix~\ref{app}).
 
 \subsection{RQ2: What structure explains partial following?}
 \begin{table}[t]
@@ -78,7 +76,7 @@ B & 0.58 \ci{0.46}{0.74} & 0.35 \ci{0.28}{0.42} & 0.24 \ci{0.14}{0.33} & \textbf
 \textbf{The cloud gets rounder at new views.} If the cloud simply turned at half speed, its elongation would not change with the view. If it has two parts, they should partly cancel as the camera moves away, leaving a rounder cloud. Figure~\ref{fig:main}b shows the second pattern. At $\pm45^\circ$ the two-part model beats a single rotation in both policies, although the margin excludes zero only in A (\ci{-0.35}{-0.01}; B: \ci{-0.30}{0.06}). A fixed cloud does far worse (1.07 and 1.17). In a check added later, a cloud that turns \emph{and} loses strength with camera angle does as well as two parts (0.17 and 0.20), so prediction alone does not single out our decomposition. These views are new to the fit but lie at the edge of the policies' training range.
 
 \subsection{RQ3: What changes each component?}
-We trained four more policies (Table~\ref{tab:int}). Two change one factor relative to A and B; the other two differ from each other only in their demonstrations.
+We trained four more $\pi_{0.5}$ policies (Table~\ref{tab:int}). Two change one factor relative to A and B; the other two differ from each other only in their demonstrations.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{4pt}
@@ -93,24 +91,27 @@ B & 0.35 \ci{0.28}{0.42} & $-0.04$ \ci{-0.09}{0.03} & 0.24 \ci{0.13}{0.33}\\ \mi
 Second camera at $90^\circ$ & \textbf{0.13} \ci{0.04}{0.20} & $0.02$ \ci{-0.02}{0.05} & 0.39 \ci{0.31}{0.47}\\
 Trained on one view & 0.31 \ci{0.19}{0.42} & \textbf{0.35} \ci{0.22}{0.44} & 0.17 \ci{0.04}{0.31}\\
 Elongated demonstrations & 0.37 \ci{0.30}{0.43} & $0.05$ \ci{0.00}{0.11} & 0.22 \ci{0.12}{0.29}\\
-Round demonstrations & 0.39 \ci{0.29}{0.49} & $0.02$ \ci{-0.05}{0.08} & 0.13 \ci{0.06}{0.20}\\
+Round demonstrations & 0.39 \ci{0.29}{0.49} & $0.02$ \ci{-0.05}{0.08} & 0.13 \ci{0.06}{0.20}\\ \midrule
+SmolVLA & 0.36 \ci{0.27}{0.44} & $-0.01$ \ci{-0.08}{0.07} & 0.24 \ci{0.13}{0.34}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{A second camera shrinks the line-of-sight part.} If this part reflects poorly resolved depth, a view from the side should reduce it. We added a scene camera at $90^\circ$ to the first, which turns with it at test time. The camera part falls by $0.21$ \ci{0.13}{0.29} relative to A and $0.23$ \ci{0.16}{0.30} relative to B, and by 0.24 from both at closure. The change is not only one of shape: spread along the line of sight drops from 1.33 and 1.28\,cm to 1.06\,cm, while spread across it barely changes (0.74 and 0.69 to 0.67\,cm). Grasping also holds up better at $+30^\circ$ (78\% against 65\% and 64\%). Because the two lines of sight are $90^\circ$ apart, errors along the second could cancel those along the first in $g$; the drop in centimetres, with no rise across, argues against this. In absolute terms the camera part falls from 0.88 and 0.83 to 0.27\,cm$^2$ while the fixed part stays about the same (0.68 and 0.60 to 0.70\,cm$^2$).
+\textbf{A second camera shrinks the line-of-sight part.} If this part reflects poorly resolved depth, a view from the side should reduce it. We added a scene camera at $90^\circ$ to the first, which turns with it at test time. The camera part falls by $0.21$ \ci{0.13}{0.29} relative to A and $0.23$ \ci{0.16}{0.30} relative to B, and by 0.24 from both at closure. The change is not only one of shape: spread along the line of sight drops from 1.33 and 1.28\,cm to 1.06\,cm, while spread across it barely changes (0.74 and 0.69 to 0.67\,cm). Grasping also holds up better at $+30^\circ$ (78\% against 65\% and 64\%). Because the two lines of sight are $90^\circ$ apart, errors along the second could cancel those along the first in $g$; the drop in centimetres, with no rise across, argues against this (absolute sizes in Appendix~\ref{app}).
 
 \textbf{Training on many views is not required.} A policy trained only on the original view keeps a camera part of similar size along the line of sight, but an equally large sideways part places the axis about $24^\circ$ off it. This policy rarely grasps from new views (0--17\%, against 57\% from the original) and misses by several centimetres, so its errors mix imprecision with failure to interpret the view. Poor depth alone does not explain them.
 
-\textbf{Demonstrations are not shown to cause the fixed part.} We trained two policies on 25 of the 50 demonstrations per object, selected so that the final hand offsets were either near-round or elongated as in the full set, with matched spread, mean error and duration. The fixed part was smaller with round demonstrations, but the difference includes zero ($-0.09$ \ci{-0.17}{0.02}) and shrinks at closure ($-0.04$ \ci{-0.14}{0.06}), so we do not claim that demonstrations cause it. The camera part was similar in both, which repeats the main effect in two further training runs.
+\textbf{Demonstrations are not shown to cause the fixed part.} We trained two policies on 25 of the 50 demonstrations per object, selected so that the final hand offsets were either near-round or elongated as in the full set, with matched spread, mean error and duration. The fixed part was smaller with round demonstrations, but the difference includes zero ($-0.09$ \ci{-0.17}{0.02}) and shrinks at closure ($-0.04$ \ci{-0.14}{0.06}), so we do not claim that demonstrations cause it. The camera part was similar in both.
 
 \subsection{Does it generalise?}
-\pending{Second model: SmolVLA \citep{shukor2025smolvla}. Second scene: LIBERO living room, five of the same objects.}
+\textbf{A second model.} We fine-tuned all weights of SmolVLA \citep{shukor2025smolvla} on the same demonstrations and views (60{,}000 steps, one seed). It grasps less often than $\pi_{0.5}$ (53--63\% per view, against 64--84\%), yet its camera part is as strong: 0.36 \ci{0.27}{0.44} along the line of sight and almost nothing sideways (Table~\ref{tab:int}). It is positive in all ten objects, though the interval includes zero for tomato sauce (0.12 \ci{-0.03}{0.22}). At closure it is 0.32 \ci{0.21}{0.45}, with a common rotation of 0.64 \ci{0.38}{0.88}.
+
+\pending{Second scene: LIBERO living room, five of the same objects.}
 
 \section{Discussion and limitations}
-The policy's errors are consistent with neither a purely table-centred nor a purely camera-centred sense of position. This is a statement about behaviour; we did not probe internal representations. Part of what looks like random imprecision in a single-camera VLA has a direction, and that direction can be moved by moving the camera. A practical reading is that camera placement chooses where a policy is least precise, so the line of sight should not coincide with the axis on which a grasp tolerates least error. We have not tested this recommendation. Where a second camera is affordable, a side view removes much of the effect.
+The policy's errors are consistent with neither a purely table-centred nor a purely camera-centred sense of position. This is a statement about behaviour; we did not probe internal representations. Part of what looks like random imprecision in a single-camera VLA has a direction, and that direction can be moved by moving the camera.
 
-The evidence has clear limits. It comes from one simulator and ten objects of similar scale, \pending{one or two model families, one or two scenes}. An elongated cloud along the line of sight is what poor depth would produce, and a side view reduces it, but we do not measure depth inside the model. The two-camera result comes from one training run, and the second image adds visual information of every kind, not only depth. OpenVLA \citep{kim2024openvla} rarely grasped once the camera moved, so it could not be tested, and a policy with a wrist camera showed no clear rotation in a one-object test ($-0.08$ \ci{-0.39}{0.35}). The effect may be weaker or absent in policies that use a wrist camera and robot state, as many do. We did not measure how much the arm hides the object in each view.
+The evidence has clear limits. It comes from one simulator and ten objects of similar scale, two model families fine-tuned on the same data, \pending{one or two scenes}. An elongated cloud along the line of sight is what poor depth would produce, and a side view reduces it, but we do not measure depth inside the model. The two-camera and SmolVLA results come from one training run each, and a second image adds visual information of every kind, not only depth. OpenVLA \citep{kim2024openvla} rarely grasped once the camera moved, so it could not be tested, and a policy with a wrist camera showed no clear rotation in a one-object test ($-0.08$ \ci{-0.39}{0.35}). The effect may be weaker or absent in policies that use a wrist camera and robot state, as many do. We did not measure how much the arm hides the object in each view.
 
 \section*{Reproducibility statement}
 Code, configurations, seeds, per-episode logs and the criteria written before each experiment will be released with the paper. All experiments ran on a single 24\,GB GPU.
@@ -120,4 +121,32 @@ Code, configurations, seeds, per-episode logs and the criteria written before ea
 
 \bibliography{refs}
 \bibliographystyle{iclr2027_conference}
+
+\appendix
+\section{Additional results}\label{app}
+\textbf{Starting point of the hand.} In one object and policy A, shifting the start by $\pm10$\,cm did not detectably turn the cloud towards the hand--object line, but the interval is wide (slope 0.11 \ci{-0.25}{0.64}).
+
+\textbf{Second camera, absolute size of each part.} The camera part falls from 0.88 (A) and 0.83 (B) to 0.27\,cm$^2$, while the fixed part goes from 0.68 and 0.60 to 0.70\,cm$^2$.
+
+\textbf{Camera part per object.} Table~\ref{tab:obj} gives $g$ along the line of sight for each object.
+\begin{table}[h]
+\centering\small
+\caption{Camera part $g$ along the line of sight, per object, 2\,cm above closure. Brackets: bootstrap over positions and poses.}
+\label{tab:obj}
+\begin{tabular}{lccl}
+\toprule
+Object & $\pi_{0.5}$, A & $\pi_{0.5}$, B & SmolVLA\\ \midrule
+Alphabet soup & 0.32 & 0.34 & 0.43 \ci{0.31}{0.52}\\
+Butter & 0.35 & 0.41 & 0.43 \ci{0.31}{0.53}\\
+Ketchup & 0.33 & 0.32 & 0.52 \ci{0.40}{0.63}\\
+Milk & 0.51 & 0.53 & 0.44 \ci{0.34}{0.55}\\
+Chocolate pudding & 0.35 & 0.44 & 0.44 \ci{0.34}{0.52}\\
+Tomato sauce & 0.31 & 0.38 & 0.12 \ci{-0.03}{0.22}\\
+Cream cheese & 0.28 & 0.30 & 0.47 \ci{0.37}{0.55}\\
+Salad dressing & 0.30 & 0.23 & 0.20 \ci{0.06}{0.38}\\
+BBQ sauce & 0.38 & 0.26 & 0.31 \ci{0.18}{0.42}\\
+Orange juice & 0.21 & 0.28 & 0.33 \ci{0.20}{0.44}\\
+\bottomrule
+\end{tabular}
+\end{table}
 \end{document}
