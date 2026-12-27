@@ -78,6 +78,7 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Treino:** 60.000 passos, lote 32, semente 42, `runs/exp5_smolvla/treino_s42_60000/passo_60000.safetensors`.
 - **Porta de entrada: passou.** Válidas de 144 em 0/+30/−30: alphabet soup 126/119/137, butter 144/144/144 (mínimo 100). Pegou: 90/71/88 e 101/93/95.
 - **Olhada parcial (registro):** Vista em 26/12, 22h29, a pedido do Marcos, antes do fim. O critério e a análise não mudam, e o experimento segue até os 10 objetos. Objetos: milk (5 ângulos), alphabet soup e butter (só 0 e ±30). 2 cm acima: `g` 0,45 [0,36; 0,52], positivo nos três; nos mesmos objetos e ângulos, 0,39 (s42) e 0,43 (s43). No fechamento: 0,37 [0,26; 0,48]. Com 3 objetos, o intervalo quase não mede a variação entre objetos; não citar. Script e saída: `runs/analises/exp5_parcial.py` e `.txt`.
+- **Segunda olhada parcial (registro):** À meia-noite de 26 para 27/12, a pedido do Marcos. Mais salad dressing e ketchup (5 ângulos, todos válidos); 5 objetos. 2 cm acima: `g` 0,39 [0,23; 0,53], positivo nos cinco (salad dressing é o menor, 0,20 [0,05; 0,37]); mesmos objetos e ângulos, 0,36 (s42) e 0,36 (s43). No fechamento: 0,39 [0,19; 0,60]; salad dressing 0,21 [0,00; 0,39]. Não citar. `runs/analises/exp5_parcial2.py` e `.txt`.
 
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 
