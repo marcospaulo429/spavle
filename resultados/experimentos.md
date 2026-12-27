@@ -106,3 +106,13 @@ Um subagente revisou o artigo sem ver o resto do projeto: nota 5 de 10, rejeiç�
 - **Seleção de episódios: não muda nada.** 89 a 98% válidos por vista em s42 e s43. Só com os válidos em todas as vistas, `g` vai de 0,34 para 0,36 e de 0,35 para 0,37; com duas câmeras fica em 0,13.
 - **Duas câmeras em cm²:** parte da câmera 0,88 e 0,83 para 0,27; parte fixa 0,68 e 0,60 para 0,70. A alta de `f` na medida normalizada é efeito da normalização.
 - **Não medido:** quanto o braço encobre o objeto em cada vista.
+
+## Segunda revisão simulada (27/12, já com o SmolVLA): 6 de 10, aceite fraco
+
+Revisor novo, sem saber da nota anterior (5). Solidez 3/4, apresentação 3/4, contribuição 2/4, confiança 4/5. Nenhum número errado no rascunho. Conferido na fonte e corrigido no texto:
+
+- **Medimos só a variação, não o erro médio.** O erro médio, 2 cm acima, vai de 1,3 a 2,1 cm em A e B e de 1,6 a 2,2 no SmolVLA; muda só 0,2 a 0,7 cm em relação a 0°, ou seja, é quase fixo na mesa. Parte pode ser o ponto normal de pega. Saída: `runs/analises/revisor2/media.txt` (exploratório).
+- Resumo e introdução dizem agora "compatível com duas partes" e citam a alternativa do giro que perde força.
+- Entraram no texto ou no apêndice: confirmação antiga que falhou, centro da mancha que anda com a mão (4,5 cm por 10), dados ausentes do modelo de uma vista, exceções do SmolVLA no fechamento, olhadas parciais.
+- Figura 1b com intervalos de 95% por objeto.
+- **Em aberto:** um treino por intervenção; câmera de punho; se a parte fixa é da mesa ou da vista de treino (experimento 7).
