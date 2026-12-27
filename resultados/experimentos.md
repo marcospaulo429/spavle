@@ -97,6 +97,10 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Limites:** um só treino; mesmos dados, vistas e simulador do π0.5. Em orange juice a +15°, 94 episódios têm a medida 2 cm acima (o mínimo de 100 vale para fechamentos, 142).
 - Saídas: `runs/analises/exp5/`.
 
+## Experimento 6: sala de estar (em andamento)
+- **Treino:** 15.000 passos, lote 32, semente 42, `runs/fase2/1_treino_sala/params_15000`.
+- **Olhada parcial (registro):** Vista em 27/12, 12h29, a pedido do Marcos, com 4 dos 5 objetos (falta tomato sauce). Critério e análise não mudam. 2 cm acima: `g` 0,15 [0,03; 0,29], positivo nos quatro (butter só 0,03); nos mesmos objetos da cena original, 0,36 e 0,40. **No fechamento o efeito não aparece:** `g` −0,01 [−0,21; 0,16], com milk −0,30; giro comum −0,06 [−0,40; 0,16]. Não citar. Saídas: `runs/analises/exp6/parcial*.txt`.
+
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 
 Um subagente revisou o artigo sem ver o resto do projeto: nota 5 de 10, rejeição fraca enquanto faltarem os experimentos 5 e 6. Conferido com `src/revisor.py`; saídas em `runs/analises/revisor/`.
