@@ -49,3 +49,7 @@ Notas: robótica 7, raciocínio espacial 7, método e estatística 7. Os três a
 | Média da Tabela 3 difere do texto | 2 | não é erro | ajuste conjunto x por objeto; explicado na legenda |
 | Garra pode explicar a parte fixa | 1 | possível | dedos abrem a cerca de 82°, `f` fica a 62–71° disso; citada como candidata, não testada |
 | Checkpoint e raio das poses | 1 | sim | informados (base do π0.5; 0,8 e 1,6 cm) |
+
+## GPU reservada (pedido do Marcos, 28/12/2026)
+- O experimento 8 roda até o fim (treino e testes). Depois, a GPU fica com o Marcos: não iniciar treino nem teste até ele avisar que liberou.
+- Enquanto isso, seguir só na CPU: analisar o experimento 8, atualizar o artigo, fazer a volta 2 com a skill `revisor`, conferir e corrigir. Se a volta 2 pedir experimento novo, registrar o critério e esperar a liberação.
