@@ -21,12 +21,31 @@ Ao parar por 2, 3 ou 4, dizer que a meta não foi atingida e por quê.
 ## Fila
 - Experimento 6 (sala de estar): concluído em 27/12; critério atingido por pouco, ausente no fechamento.
 - Experimento 7 (vistas em +30°): concluído em 27/12; parte fixa presa ao mundo.
-- **Nenhum outro experimento entra antes da volta 1**, que começa quando o 7 estiver no rascunho.
 
-Treinos novos usados: 0 de 6.
+- Experimento 8 (duas câmeras, semente 43): rodando desde 27/12, 23h56. Depois dele, volta 2.
+
+Treinos novos usados: 1 de 6.
 
 ## Voltas
 Antes do loop, com outros pedidos e um revisor só, portanto não comparáveis: 5 (26/12) e 6 (27/12).
 
 | Volta | Data | Commit | Notas | Mediana | Graves abertas | Decisão |
 |---|---|---|---|---|---|---|
+| 1 | 27–28/12 | `e1e8306` | 7, 7, 7 | 7 | nenhuma | texto corrigido; experimento 8 (duas câmeras, semente 43) |
+
+### Volta 1: conferência das críticas
+
+Notas: robótica 7, raciocínio espacial 7, método e estatística 7. Os três aceitariam; nenhuma fraqueza grave. Análises em `runs/analises/volta1/`, todas exploratórias.
+
+| Crítica | Quem | Procede? | O que foi feito |
+|---|---|---|---|
+| Decomposição não é única, mas a tese a afirma | 3 | sim | tese, resumo e introdução reescritos |
+| Queda de `g` no treino em +30° sem comentário; a queda com duas câmeras vem de um treino | 3 | sim | texto; duas câmeras menos +30°: −0,10 [−0,20; −0,01]; experimento 8 |
+| Pose inicial pode explicar a mancha | 1 | em parte | explica 13 a 15% (24% no SmolVLA); sem ela `g` é 0,28 [0,20; 0,34], 0,30 [0,24; 0,36] e 0,26 [0,18; 0,32] |
+| Nada liga a direção às falhas | 1 | sim | falhas se afastam mais na linha de visão que de lado: diferença de 0,32 [0,15; 0,51] e 0,29 [0,15; 0,44] cm |
+| Sala mais fraca do que o texto sugere | 1 | sim | texto: só um objeto exclui 0 |
+| Modelo de uma vista é evidência fraca | 2 | sim | saiu do resumo e da introdução; ressalva no texto |
+| Câmera de punho fora do resumo | 2 | sim | incluída |
+| Média da Tabela 3 difere do texto | 2 | não é erro | ajuste conjunto x por objeto; explicado na legenda |
+| Garra pode explicar a parte fixa | 1 | possível | dedos abrem a cerca de 82°, `f` fica a 62–71° disso; citada como candidata, não testada |
+| Checkpoint e raio das poses | 1 | sim | informados (base do π0.5; 0,8 e 1,6 cm) |
