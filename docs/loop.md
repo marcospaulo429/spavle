@@ -24,6 +24,8 @@ Ao parar por 2, 3 ou 4, dizer que a meta não foi atingida e por quê.
 
 - Experimento 8 (duas câmeras, semente 43): concluído em 28/12, 16h42; critério atingido, redução repetida (0,13 nos dois treinos).
 
+- Experimento 9 (câmera de punho): critério em `docs/proximos_experimentos.md`; **não iniciado, espera o Marcos liberar a GPU**.
+
 Treinos novos usados: 1 de 6.
 
 ## Voltas
@@ -32,6 +34,7 @@ Antes do loop, com outros pedidos e um revisor só, portanto não comparáveis: 
 | Volta | Data | Commit | Notas | Mediana | Graves abertas | Decisão |
 |---|---|---|---|---|---|---|
 | 1 | 27–28/12 | `e1e8306` | 7, 7, 7 | 7 | nenhuma | texto corrigido; experimento 8 (duas câmeras, semente 43) |
+| 2 | 28/12 | `aaeadd8` | 7, 7, 7 | 7 | nenhuma | texto e figura corrigidos; experimento 9 (câmera de punho) definido, espera a GPU |
 
 ### Volta 1: conferência das críticas
 
@@ -49,6 +52,22 @@ Notas: robótica 7, raciocínio espacial 7, método e estatística 7. Os três a
 | Média da Tabela 3 difere do texto | 2 | não é erro | ajuste conjunto x por objeto; explicado na legenda |
 | Garra pode explicar a parte fixa | 1 | possível | dedos abrem a cerca de 82°, `f` fica a 62–71° disso; citada como candidata, não testada |
 | Checkpoint e raio das poses | 1 | sim | informados (base do π0.5; 0,8 e 1,6 cm) |
+
+### Volta 2: conferência das críticas
+
+Notas: robótica 7, raciocínio espacial 7, método e estatística 7. Os três aceitariam; nenhuma fraqueza grave. A mediana não subiu: é a primeira volta sem subir (com duas seguidas, o loop para). Análises em `runs/analises/volta2/`, exploratórias.
+
+| Crítica | Quem | Procede? | O que foi feito |
+|---|---|---|---|
+| Alcance com câmera de punho incerto | 3 | sim | resumo cita o teste de um objeto; só experimento resolve: experimento 9 |
+| "Mais da metade" depende da referência (+30° tem 0,22) | 3 | sim | resumo dá 0,35 para 0,13 e diz que varia entre políticas; RQ3 diz "em relação a A e B" |
+| Decomposição não identificada; Tabela 1 omite o rival | 3 | sim | rival na Tabela 1, sem negrito; texto: descrição compacta, não mecanismo |
+| Falhas na linha de visão podem ser efeito da mancha mais larga | 1 | **sim** | dividido pelo desvio de cada eixo: 0,10 [−0,03; 0,21] em A e 0,08 [−0,03; 0,20] em B. A afirmação saiu do resumo e foi corrigida no texto |
+| Parte fixa: frase forte demais, um treino | 2 | sim | resumo: "em um treino", "aponta para" |
+| ±45° está dentro das vistas de treino | 1 | sim | dito na Tabela 1 e na RQ2 |
+| Altura de leitura pode criar o efeito | 1 | não | `g` igual a 1, 2, 3 e 4 cm e em altura absoluta (0,32 a 0,36 em A e B; 0,11 a 0,14 com duas câmeras) |
+| Segunda câmera só em tabela; seção 4.3 densa | 3 | sim | Figura 1c nova; 4.3 encurtada; modelo de uma vista foi para o apêndice |
+| Causa da queda na segunda cena | 2 | em aberto | texto diz que a causa está em aberto |
 
 ## GPU reservada (pedido do Marcos, 28/12/2026)
 - O experimento 8 roda até o fim (treino e testes). Depois, a GPU fica com o Marcos: não iniciar treino nem teste até ele avisar que liberou.

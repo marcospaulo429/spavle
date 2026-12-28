@@ -49,6 +49,13 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
    - **Medida e critério:** `g` na linha de visão, 2 cm acima do fechamento, deste treino menos A (s42) e menos B (s43), pareado. As duas diferenças excluem 0 para baixo: a redução se repetiu. Outro caso: não se repetiu, e o texto passa a dizer que a queda depende do treino.
    - **Secundário:** diferença para o treino em +30° (o menor `g` com uma câmera); média dos dois treinos de duas câmeras; resíduo sem a pose inicial; medida no fechamento; desvio em cm; pega. O treino antigo continua relatado, seja qual for o resultado.
    - **Limite:** dois treinos ainda estimam mal a variação entre treinos.
+9. **Câmera de cena + câmera de punho** (volta 2 do loop, 28/12; escrito antes de preparar dados ou treinar; espera a GPU).
+   - **Por que:** os três revisores apontaram que a maioria das VLAs usa câmera de punho, e nosso único teste (OFT-Plus, um objeto) é inconclusivo.
+   - **Treino e teste:** receita de A (`varias`, semente 42, 15.000 passos, lote 32, sem estado do robô), com a imagem do punho como segunda entrada. Dez objetos, 0°, ±15° e ±30°, 7.200 execuções. Só a câmera de cena gira. Custo esperado, pelo experimento 8: cerca de 17 h de GPU, mais a preparação das imagens.
+   - **Medida:** `g` na linha de visão, 2 cm acima do fechamento, e a diferença pareada contra A e contra B.
+   - **Critério:** (a) `g` exclui 0 para cima: a parte da câmera existe também com punho; se as duas diferenças também excluírem 0 para baixo, existe e é menor. (b) `g` inclui 0 e as duas diferenças excluem 0 para baixo: o punho reduz a parte da câmera a um nível que não detectamos, e o texto limita o alcance a políticas sem punho. (c) Outro caso: inconclusivo.
+   - **Secundário:** parte fixa, fechamento, desvio em cm, pega, `g` por objeto.
+   - **Limite:** um treino. O resultado (b) restringe o alcance, mas não derruba a tese, que é sobre VLAs de uma câmera.
 
 Análise de 1 a 4 em `src/experimentos.py`, escrita antes dos dados.
 
