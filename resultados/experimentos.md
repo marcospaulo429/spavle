@@ -119,6 +119,10 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Limites:** um treino; 5 objetos, com intervalos provavelmente estreitos demais; mesa, fundo, câmera e posições mudaram juntos, então a causa da queda não é conhecida. Milk a +30° tem 99 medidas.
 - Saídas: `runs/analises/exp6/`.
 
+## Experimento 7: vistas de treino em +30° (em andamento)
+- **Treino:** 15.000 passos, lote 32, semente 42, vistas em `dados/centro30`.
+- **Olhada parcial (registro):** Vista em 27/12, 22h38, a pedido do Marcos, com 7 dos 10 objetos (faltam chocolate pudding, cream cheese e tomato sauce). Critério e análise não mudam. Giro do eixo de `f`, 2 cm acima: −3,2° [−11,8; 1,9] contra s42 e 5,1° [−2,5; 11,4] contra s43, as duas na faixa "preso ao mundo"; no fechamento, −0,5° e 3,6°, mesma faixa. `g` 0,21 [0,15; 0,27], contra 0,35 e 0,34. Não citar. Saídas: `runs/analises/exp7/parcial*.txt`.
+
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 
 Um subagente revisou o artigo sem ver o resto do projeto: nota 5 de 10, rejeição fraca enquanto faltarem os experimentos 5 e 6. Conferido com `src/revisor.py`; saídas em `runs/analises/revisor/`.
