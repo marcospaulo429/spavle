@@ -43,6 +43,13 @@ Tempos de GPU medidos nesta máquina: cerca de 30 min por objeto com 5 ângulos,
    - Reportar sempre: `g`, `g` de lado, pega, medida no fechamento e cada objeto.
    - **Limites já conhecidos:** um só treino. Em vistas perto de 75° a cesta e o braço podem encobrir parte da cena. O resultado diz se `f` segue o centro das vistas, não por quê.
 
+8. **Duas câmeras, segunda semente** (volta 1 do loop, 28/12; escrito antes de treinar).
+   - **Por que:** os três revisores notaram que `g` caiu para 0,22 no treino em +30°, então a força de `g` varia entre treinos. A queda com duas câmeras (0,13) vem de um treino só.
+   - **Treino e teste:** iguais aos do experimento 4 (15.000 passos, lote 32, duas câmeras a 90°), com a semente 43. Dez objetos, 0°, ±15° e ±30°, 7.200 execuções.
+   - **Medida e critério:** `g` na linha de visão, 2 cm acima do fechamento, deste treino menos A (s42) e menos B (s43), pareado. As duas diferenças excluem 0 para baixo: a redução se repetiu. Outro caso: não se repetiu, e o texto passa a dizer que a queda depende do treino.
+   - **Secundário:** diferença para o treino em +30° (o menor `g` com uma câmera); média dos dois treinos de duas câmeras; resíduo sem a pose inicial; medida no fechamento; desvio em cm; pega. O treino antigo continua relatado, seja qual for o resultado.
+   - **Limite:** dois treinos ainda estimam mal a variação entre treinos.
+
 Análise de 1 a 4 em `src/experimentos.py`, escrita antes dos dados.
 
 Resultado negativo em qualquer um entra no paper.

@@ -1,0 +1,14 @@
+{
+ "objeto": "butter",
+ "modelo": "pi05-duas",
+ "ckpt": "runs/fase2/1_treino_duas_s43/params_15000",
+ "angulos": [
+  0,
+  15,
+  -15,
+  30,
+  -30
+ ],
+ "passo_grade": 0.025,
+ "saida": "exp8_duas_s43/butter"
+}
