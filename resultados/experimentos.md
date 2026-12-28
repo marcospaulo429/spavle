@@ -119,9 +119,28 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Limites:** um treino; 5 objetos, com intervalos provavelmente estreitos demais; mesa, fundo, câmera e posições mudaram juntos, então a causa da queda não é conhecida. Milk a +30° tem 99 medidas.
 - Saídas: `runs/analises/exp6/`.
 
-## Experimento 7: vistas de treino em +30° (em andamento)
+## Experimento 7: vistas de treino em +30° (concluído em 27/12, 23h50; 7.200 execuções, todas presentes e todos os ângulos válidos). Parte fixa presa ao mundo
 - **Treino:** 15.000 passos, lote 32, semente 42, vistas em `dados/centro30`.
 - **Olhada parcial (registro):** Vista em 27/12, 22h38, a pedido do Marcos, com 7 dos 10 objetos (faltam chocolate pudding, cream cheese e tomato sauce). Critério e análise não mudam. Giro do eixo de `f`, 2 cm acima: −3,2° [−11,8; 1,9] contra s42 e 5,1° [−2,5; 11,4] contra s43, as duas na faixa "preso ao mundo"; no fechamento, −0,5° e 3,6°, mesma faixa. `g` 0,21 [0,15; 0,27], contra 0,35 e 0,34. Não citar. Saídas: `runs/analises/exp7/parcial*.txt`.
+
+| Medida | contra s42 | contra s43 | Classe |
+|---|---|---|---|
+| **Giro do eixo de `f`, 2 cm acima (principal)** | −2,6° [−10,0; 3,3] | 6,1° [−1,1; 13,6] | **presa ao mundo** |
+| Giro do eixo de `f`, no fechamento | 6,7° [−3,5; 21,1] | 10,3° [0,5; 27,2] | inconclusivo |
+
+| 2 cm acima | Vistas em +30° | s42 | s43 |
+|---|---|---|---|
+| `g` na linha de visão | 0,22 [0,16; 0,28] | 0,34 | 0,35 |
+| `g` de lado | 0,01 [−0,04; 0,06] | 0,00 | −0,04 |
+| `f` projetada | 0,36 [0,25; 0,46] | 0,24 | 0,24 |
+| Desvio na linha / de lado (cm) | 1,22 / 0,78 | 1,33 / 0,74 | 1,28 / 0,69 |
+
+- **Critério (principal): atingido, presa ao mundo.** O eixo de `f` fica em 17°; a câmera original está em 10° e o novo centro de treino em 40°. No fechamento a mesma regra dá inconclusivo, mas os dois intervalos excluem 30°.
+- **`g` se repete em mais um treino**, positivo nos dez objetos, porém menor: −0,11 [−0,17; −0,04] e −0,13 [−0,20; −0,05]. No fechamento, 0,25 [0,18; 0,31].
+- **Pega** em 0/15/30/45/60: 0,76/0,69/0,68/0,63/0,51.
+- **Exploratório, depois dos dados (`runs/analises/exp7/forca.py`):** a mancha é mais alongada em 0° (0,62) e perde força até 60° (0,40), diferença 0,22 [0,15; 0,29]; não tem pico em +30°. Modelos ajustados só em s42 e s43 preveem este treino: duas partes, erro 0,13 e 0,11; gira e perde força a partir de 0° no mundo, 0,13 e 0,10 (empate); a mesma com a força centrada na vista de treino, 0,19 e 0,15, pior que duas partes nas duas (os intervalos excluem 0). Ou seja, a alternativa só sobrevive se também tiver uma referência fixa no mundo.
+- **Limites:** um treino; não diz o que no mundo prende `f` (cena, robô ou demos).
+- Saídas: `runs/analises/exp7/`.
 
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 

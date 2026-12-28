@@ -20,7 +20,7 @@ Ao parar por 2, 3 ou 4, dizer que a meta não foi atingida e por quê.
 
 ## Fila
 - Experimento 6 (sala de estar): concluído em 27/12; critério atingido por pouco, ausente no fechamento.
-- Experimento 7 (vistas em +30°): já estava aprovado; roda em seguida.
+- Experimento 7 (vistas em +30°): concluído em 27/12; parte fixa presa ao mundo.
 - **Nenhum outro experimento entra antes da volta 1**, que começa quando o 7 estiver no rascunho.
 
 Treinos novos usados: 0 de 6.
