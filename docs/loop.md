@@ -22,7 +22,7 @@ Ao parar por 2, 3 ou 4, dizer que a meta não foi atingida e por quê.
 - Experimento 6 (sala de estar): concluído em 27/12; critério atingido por pouco, ausente no fechamento.
 - Experimento 7 (vistas em +30°): concluído em 27/12; parte fixa presa ao mundo.
 
-- Experimento 8 (duas câmeras, semente 43): rodando desde 27/12, 23h56. Depois dele, volta 2.
+- Experimento 8 (duas câmeras, semente 43): concluído em 28/12, 16h42; critério atingido, redução repetida (0,13 nos dois treinos).
 
 Treinos novos usados: 1 de 6.
 

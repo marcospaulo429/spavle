@@ -142,6 +142,29 @@ Um treino (`pi05-duas`, semente 42, 15.000 passos), 10 objetos, 5 ângulos, 7.20
 - **Limites:** um treino; não diz o que no mundo prende `f` (cena, robô ou demos).
 - Saídas: `runs/analises/exp7/`.
 
+## Experimento 8: duas câmeras, semente 43 (concluído em 28/12, 16h42; 7.200 execuções, todos os ângulos válidos). Critério atingido
+
+Mesma receita do experimento 4, outra semente. Critério fixado antes de treinar (commit `0a8029d`): `g` menor que em A e em B, com as duas diferenças excluindo 0. Checkpoint `runs/fase2/1_treino_duas_s43/params_15000`; saídas em `runs/exp8_duas_s43/` e `runs/analises/volta2/`.
+
+| Medida (2 cm acima, salvo indicação) | Duas câmeras, s42 (exp. 4) | Duas câmeras, s43 (exp. 8) |
+|---|---|---|
+| `g` na linha de visão | 0,13 [0,04; 0,20] | **0,13 [0,05; 0,21]** |
+| menos A | −0,21 [−0,29; −0,13] | **−0,21 [−0,28; −0,13]** |
+| menos B | −0,23 [−0,30; −0,16] | **−0,22 [−0,29; −0,16]** |
+| menos treino em +30° | −0,10 [−0,20; −0,01] | −0,09 [−0,20; −0,01] |
+| `g` de lado | 0,02 | 0,00 |
+| parte fixa projetada | 0,39 | 0,37 |
+| `g` no fechamento | 0,11 [0,02; 0,19] | 0,13 [0,04; 0,20] |
+| `g` sem a pose inicial | 0,10 [0,02; 0,17] | 0,10 [0,03; 0,17] |
+| parte da câmera / fixa, cm² | 0,27 / 0,70 | 0,28 / 0,69 |
+| desvio na linha / de lado, cm | 1,06 / 0,67 | 1,07 / 0,68 |
+| pega em +30° | 78% | 77% |
+
+- Média dos dois treinos: 0,13 [0,05; 0,20]; contra a média de A e B, −0,22 [−0,28; −0,16].
+- Contra o treino em +30°, em cm², a diferença do s43 encosta em 0: −0,20 [−0,45; 0,00].
+- Por objeto, o padrão se repete: cerca de 0,2 a 0,3 em lata, butter, ketchup, milk e pudim; perto de 0 nos outros cinco (exploratório).
+- **Limite:** dois treinos ainda estimam mal a variação entre treinos.
+
 ## Conferência das críticas de uma revisão simulada (26/12, exploratório, feito depois de ver os dados)
 
 Um subagente revisou o artigo sem ver o resto do projeto: nota 5 de 10, rejeição fraca enquanto faltarem os experimentos 5 e 6. Conferido com `src/revisor.py`; saídas em `runs/analises/revisor/`.
